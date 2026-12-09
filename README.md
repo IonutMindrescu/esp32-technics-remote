@@ -25,11 +25,17 @@ codes are not published anywhere. That is why the firmware has two parts:
 
 ## Wiring
 
+| KY-005 pin | ESP32-C3 SuperMini | Notes |
+|---|---|---|
+| `S` (signal) | `GPIO4` | drives the IR LED |
+| `-` (ground) | `GND` | required: the LED returns to ground through this pin |
+| middle (`+`) | `3V3` | not connected on many KY-005 boards; harmless to wire |
+
 ```
-KY-005             ESP32-C3 SuperMini
-  S   (signal) ──── GPIO4
-  +   (middle) ──── 3V3
-  -            ──── GND
+KY-005                    ESP32-C3 SuperMini
+  S       (signal)  ────  GPIO4
+  -       (ground)  ────  GND
+  middle  (+)       ────  3V3
 ```
 
 Point the IR LED at the remote sensor window on the front panel. If the range
@@ -41,8 +47,8 @@ powered from 5V).
 ![Case v4](hardware/case/case_v4.png)
 
 [`hardware/case/case_v4.stl`](hardware/case/case_v4.stl) contains both printed
-parts in one file: the enclosure (a box with a round opening on top) and the
-base plate (with a slot). The whole layout fits in about 23 × 46 × 25.5 mm.
+parts in one file: the enclosure, whose round opening on top holds the IR
+LED, and the base plate, whose slot gives access to the USB-C port. The whole layout fits in about 23 × 46 × 25.5 mm.
 
 ## Installation
 
