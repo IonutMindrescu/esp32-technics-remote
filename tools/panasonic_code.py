@@ -69,10 +69,13 @@ CANDIDATES = [
     ("Deck pause", 160, 8, 6, "LIRC technics/RAK_SU129WH"),
     ("Deck rewind", 160, 8, 2, _CH144),
     ("Deck fast forward", 160, 8, 3, _CH144),
-    ("Deck record", 160, 8, 8, _CH144),
     ("Deck 1/2", 160, 8, 149, _CH144),
     ("Deck open/close", 160, 8, 1, _CH745),
 ]
+
+# Codes that could alter inserted media (record / record-mute on the deck).
+# Never offered as buttons, and blocked by the firmware's send_code script.
+BLOCKED = {(160, 8, 8), (160, 8, 130)}
 
 # Confirmed on the real SC-CA1060 (2026-12-09).
 CONFIRMED = {"Power", "Volume up", "Volume down", "Mute", "Tuner band"}

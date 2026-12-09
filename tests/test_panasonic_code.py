@@ -35,3 +35,14 @@ def test_out_of_range(args):
 )
 def test_matches_lirc_technics_codes(dsf, lirc_command):
     assert panasonic_command(*dsf) == lirc_command
+
+
+def test_no_candidate_button_can_alter_media():
+    from panasonic_code import BLOCKED, CANDIDATES
+
+    assert not [c for c in CANDIDATES if tuple(c[1:4]) in BLOCKED]
+
+
+def test_firmware_blocks_record_codes():
+    yaml = (Path(__file__).resolve().parent.parent / "technics-remote.yaml").read_text()
+    assert "device == 160 && subdevice == 8 && (function == 8 || function == 130)" in yaml

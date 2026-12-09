@@ -135,30 +135,46 @@ script:
       subdevice: int
       function: int
     then:
-      # IRDB Panasonic (device, subdevice, function) -> ESPHome command:
-      # each byte bit-reversed (IRDB is LSB-first), last byte = XOR checksum.
-      # Same logic as tools/panasonic_code.py (covered by tests/).
-      - lambda: |-
-          auto rev8 = [](uint8_t v) -> uint8_t {
-            uint8_t r = 0;
-            for (int i = 0; i < 8; i++) { r = (r << 1) | (v & 1); v >>= 1; }
-            return r;
-          };
-          uint8_t d = rev8((uint8_t) device);
-          uint8_t s = rev8((uint8_t) subdevice);
-          uint8_t f = rev8((uint8_t) function);
-          id(ir_cmd) = (uint32_t) d << 24 | (uint32_t) s << 16 | (uint32_t) f << 8 | (uint8_t) (d ^ s ^ f);
-      - remote_transmitter.transmit_panasonic:
-          address: 0x4004
-          command: !lambda 'return id(ir_cmd);'
-      - text_sensor.template.publish:
-          id: last_code
-          state: !lambda |-
-            char buf[80];
-            snprintf(buf, sizeof(buf), "%s: %d/%d/%d (0x%08X)", label.c_str(),
-                     device, subdevice, function, (unsigned) id(ir_cmd));
-            ESP_LOGI("ir", "Sent %s", buf);
-            return std::string(buf);
+      # Safety: never send codes that could alter inserted media
+      # (deck record 160/8/8, deck record-mute 160/8/130), whatever the source
+      # (buttons, Research Send code, Research Scan). See BLOCKED in
+      # tools/panasonic_code.py.
+      - if:
+          condition:
+            lambda: 'return device == 160 && subdevice == 8 && (function == 8 || function == 130);'
+          then:
+            - logger.log:
+                level: WARN
+                format: "Blocked %d/%d/%d (record function, could alter media)"
+                args: [device, subdevice, function]
+            - text_sensor.template.publish:
+                id: last_code
+                state: !lambda 'return "Blocked " + to_string(device) + "/" + to_string(subdevice) + "/" + to_string(function) + " (record)";'
+          else:
+            # IRDB Panasonic (device, subdevice, function) -> ESPHome command:
+            # each byte bit-reversed (IRDB is LSB-first), last byte = XOR checksum.
+            # Same logic as tools/panasonic_code.py (covered by tests/).
+            - lambda: |-
+                auto rev8 = [](uint8_t v) -> uint8_t {
+                  uint8_t r = 0;
+                  for (int i = 0; i < 8; i++) { r = (r << 1) | (v & 1); v >>= 1; }
+                  return r;
+                };
+                uint8_t d = rev8((uint8_t) device);
+                uint8_t s = rev8((uint8_t) subdevice);
+                uint8_t f = rev8((uint8_t) function);
+                id(ir_cmd) = (uint32_t) d << 24 | (uint32_t) s << 16 | (uint32_t) f << 8 | (uint8_t) (d ^ s ^ f);
+            - remote_transmitter.transmit_panasonic:
+                address: 0x4004
+                command: !lambda 'return id(ir_cmd);'
+            - text_sensor.template.publish:
+                id: last_code
+                state: !lambda |-
+                  char buf[80];
+                  snprintf(buf, sizeof(buf), "%s: %d/%d/%d (0x%08X)", label.c_str(),
+                           device, subdevice, function, (unsigned) id(ir_cmd));
+                  ESP_LOGI("ir", "Sent %s", buf);
+                  return std::string(buf);
 
   # Sends the code selected by the Research Device/Subdevice/Function numbers.
   - id: send_current
@@ -485,11 +501,6 @@ button:
     icon: mdi:remote
     on_press:
       - script.execute: {id: send_code, label: "Deck fast forward", device: 160, subdevice: 8, function: 3}
-  - platform: template
-    name: "Deck record"
-    icon: mdi:remote
-    on_press:
-      - script.execute: {id: send_code, label: "Deck record", device: 160, subdevice: 8, function: 8}
   - platform: template
     name: "Deck 1/2"
     icon: mdi:remote

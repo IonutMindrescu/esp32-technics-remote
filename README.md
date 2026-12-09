@@ -123,6 +123,13 @@ shared 10-key pad (CD track / tuner preset numbers).
    Send code**.
 4. Record confirmed codes in the table below (Confirmed column).
 
+## Safety
+
+Functions that could alter inserted media are left out on purpose: there is no
+record button, and the firmware refuses to send the deck record (`160/8/8`)
+and record-mute (`160/8/130`) codes from any source, including **Research
+Send code** and **Research Scan** (it logs `Blocked ...` instead).
+
 ## Codes
 
 Encoding: `address 0x4004`; the command is computed from
