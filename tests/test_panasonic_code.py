@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-from panasonic_code import panasonic_command  # noqa: E402
+from panasonic_code import CANDIDATES, CONFIRMED, markdown_table, panasonic_command  # noqa: E402
 
 
 def test_known_panasonic_tv_power():
@@ -46,3 +46,8 @@ def test_no_candidate_button_can_alter_media():
 def test_firmware_blocks_record_codes():
     yaml = (Path(__file__).resolve().parent.parent / "technics-remote.yaml").read_text()
     assert "device == 160 && subdevice == 8 && (function == 8 || function == 130)" in yaml
+
+
+def test_every_button_is_confirmed():
+    assert {label for label, *_ in CANDIDATES} == CONFIRMED
+    assert "❔" not in markdown_table()

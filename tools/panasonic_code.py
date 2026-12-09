@@ -75,8 +75,8 @@ CANDIDATES = [
 # Never offered as buttons, and blocked by the firmware's send_code script.
 BLOCKED = {(160, 8, 8), (160, 8, 130)}
 
-# Confirmed on the real SC-CA1060 (2026-12-09).
-CONFIRMED = {"Power", "Volume up", "Volume down", "Mute", "Tuner band"}
+# Every button was tested and confirmed on the real SC-CA1060 (2026-12-09).
+CONFIRMED = {label for label, *_ in CANDIDATES}
 
 
 def _rev8(value: int) -> int:

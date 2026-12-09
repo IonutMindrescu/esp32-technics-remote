@@ -1,9 +1,9 @@
 # IR remote for the Technics SC-CA1060 system (SE-CA1060 amplifier)
 # ESP32-C3 SuperMini + KY-005 IR transmitter (signal on GPIO4)
 #
-# The Technics codes are not confirmed: the firmware has candidate buttons
-# (from IRDB, Panasonic audio systems) and a research mode
-# (Device / Subdevice / Function + Send code + Scan).
+# All buttons are confirmed on the real system (Technics 1990s code family,
+# found in the LIRC/IRDB Panasonic configs). The research mode
+# (Device / Subdevice / Function + Send code + Scan) stays for new codes.
 
 substitutions:
   name: technics-remote
@@ -123,7 +123,7 @@ text_sensor:
     icon: mdi:remote
 
 script:
-  # Every IR transmission goes through this script, so every press (candidate
+  # Every IR transmission goes through this script, so every press (remote
   # buttons, research buttons, scan) is logged as "Sent ..." and shown in
   # "Last code sent".
   - id: send_code
@@ -258,7 +258,7 @@ button:
     name: "Restart"
 
   # -------------------------------------------------------------------------
-  # Candidate buttons — Technics 1990s code family, to be confirmed.
+  # Remote buttons — Technics 1990s code family, all confirmed on the SC-CA1060.
   # Generated with: python3 tools/panasonic_code.py --yaml
   # -------------------------------------------------------------------------
   - platform: template
