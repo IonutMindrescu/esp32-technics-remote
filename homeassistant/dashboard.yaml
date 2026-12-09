@@ -1,0 +1,906 @@
+# Home Assistant dashboard for the Technics remote (sections views).
+# Create a dashboard (Settings > Dashboards > Add dashboard), open it, then
+# Edit dashboard > three dots > Raw configuration editor, and paste this file.
+# Entity ids assume the ESPHome device is named "technics-remote".
+views:
+- title: Remote
+  path: remote
+  type: sections
+  icon: mdi:remote
+  max_columns: 3
+  badges:
+  - type: entity
+    entity: sensor.technics_remote_last_code_sent
+    show_name: true
+    name: Last code
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: System
+      icon: mdi:power
+    - type: tile
+      entity: button.technics_remote_power
+      name: Power
+      icon: mdi:power
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_power
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_sleep
+      name: Sleep
+      icon: mdi:sleep
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_sleep
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+  - type: grid
+    cards:
+    - type: heading
+      heading: SE-CA1060 Amplifier
+      icon: mdi:amplifier
+    - type: tile
+      entity: button.technics_remote_volume_down
+      name: Vol −
+      icon: mdi:volume-minus
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_volume_down
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_mute
+      name: Mute
+      icon: mdi:volume-off
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_mute
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_volume_up
+      name: Vol +
+      icon: mdi:volume-plus
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_volume_up
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_balance_left
+      name: Balance L
+      icon: mdi:pan-left
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_balance_left
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_balance_right
+      name: Balance R
+      icon: mdi:pan-right
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_balance_right
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_input_cd
+      name: CD
+      icon: mdi:disc
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_input_cd
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_input_tuner
+      name: Tuner
+      icon: mdi:radio
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_input_tuner
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_input_tape
+      name: Tape
+      icon: mdi:cassette
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_input_tape
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_input_phono
+      name: Phono
+      icon: mdi:record-player
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_input_phono
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+  - type: grid
+    cards:
+    - type: heading
+      heading: ST-CA1060 Tuner
+      icon: mdi:radio
+    - type: tile
+      entity: button.technics_remote_tuner_band
+      name: Band
+      icon: mdi:radio-tower
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_tuner_band
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_tuner_auto_mono
+      name: Auto/Mono
+      icon: mdi:surround-sound
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_tuner_auto_mono
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_tuner_preset_down
+      name: Preset −
+      icon: mdi:chevron-down
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_tuner_preset_down
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_tuner_preset_up
+      name: Preset +
+      icon: mdi:chevron-up
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_tuner_preset_up
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+  - type: grid
+    cards:
+    - type: heading
+      heading: Number keys
+      icon: mdi:dialpad
+    - type: heading
+      heading: CD track or tuner preset
+      heading_style: subtitle
+    - type: tile
+      entity: button.technics_remote_key_1
+      name: '1'
+      icon: mdi:numeric-1-box
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_key_1
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_key_2
+      name: '2'
+      icon: mdi:numeric-2-box
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_key_2
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_key_3
+      name: '3'
+      icon: mdi:numeric-3-box
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_key_3
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_key_4
+      name: '4'
+      icon: mdi:numeric-4-box
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_key_4
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_key_5
+      name: '5'
+      icon: mdi:numeric-5-box
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_key_5
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_key_6
+      name: '6'
+      icon: mdi:numeric-6-box
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_key_6
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_key_7
+      name: '7'
+      icon: mdi:numeric-7-box
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_key_7
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_key_8
+      name: '8'
+      icon: mdi:numeric-8-box
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_key_8
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_key_9
+      name: '9'
+      icon: mdi:numeric-9-box
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_key_9
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_key_0
+      name: '0'
+      icon: mdi:numeric-0-box
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_key_0
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_key_10
+      name: '>10'
+      icon: mdi:numeric-9-plus-box
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_key_10
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+  - type: grid
+    cards:
+    - type: heading
+      heading: SL-CA1060 CD
+      icon: mdi:disc-player
+    - type: tile
+      entity: button.technics_remote_cd_previous
+      name: Previous
+      icon: mdi:skip-previous
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_cd_previous
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_cd_play
+      name: Play
+      icon: mdi:play
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_cd_play
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_cd_next
+      name: Next
+      icon: mdi:skip-next
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_cd_next
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_cd_search_back
+      name: Search −
+      icon: mdi:rewind
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_cd_search_back
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_cd_pause
+      name: Pause
+      icon: mdi:pause
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_cd_pause
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_cd_search_forward
+      name: Search +
+      icon: mdi:fast-forward
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_cd_search_forward
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_cd_stop
+      name: Stop
+      icon: mdi:stop
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_cd_stop
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_cd_open_close
+      name: Open/Close
+      icon: mdi:eject
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_cd_open_close
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_cd_time_mode
+      name: Time mode
+      icon: mdi:clock-outline
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_cd_time_mode
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_cd_repeat
+      name: Repeat
+      icon: mdi:repeat
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_cd_repeat
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_cd_a_b_repeat
+      name: A-B repeat
+      icon: mdi:repeat-once
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_cd_a_b_repeat
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_cd_random
+      name: Random
+      icon: mdi:shuffle
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_cd_random
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_cd_program
+      name: Program
+      icon: mdi:playlist-plus
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_cd_program
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_cd_recall
+      name: Recall
+      icon: mdi:playlist-check
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_cd_recall
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_cd_clear
+      name: Clear
+      icon: mdi:playlist-minus
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_cd_clear
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_cd_cancel
+      name: Cancel
+      icon: mdi:playlist-remove
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_cd_cancel
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+  - type: grid
+    cards:
+    - type: heading
+      heading: RS-CA1060 Cassette deck
+      icon: mdi:cassette
+    - type: heading
+      heading: Deck 1/2 switches which deck the controls act on
+      heading_style: subtitle
+    - type: tile
+      entity: button.technics_remote_deck_1_2
+      name: Deck 1/2
+      icon: mdi:swap-horizontal
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_deck_1_2
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_deck_open_close
+      name: Open/Close
+      icon: mdi:eject
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_deck_open_close
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_deck_stop
+      name: Stop
+      icon: mdi:stop
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_deck_stop
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_deck_play_reverse
+      name: Play ◀
+      icon: mdi:play-circle-outline
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_deck_play_reverse
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_deck_pause
+      name: Pause
+      icon: mdi:pause
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_deck_pause
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_deck_play
+      name: Play ▶
+      icon: mdi:play
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_deck_play
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_deck_rewind
+      name: Rewind
+      icon: mdi:rewind
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_deck_rewind
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_deck_fast_forward
+      name: Fast fwd
+      icon: mdi:fast-forward
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_deck_fast_forward
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+- title: Code research
+  path: research
+  type: sections
+  icon: mdi:radar
+  max_columns: 2
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Code research
+      icon: mdi:radar
+    - type: heading
+      heading: Send any Panasonic/Technics code, or scan Function 0–255. Record codes are blocked by the
+        firmware.
+      heading_style: subtitle
+    - type: tile
+      entity: sensor.technics_remote_last_code_sent
+      name: Last code sent
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: number.technics_remote_research_device
+      name: Device
+      features:
+      - type: numeric-input
+        style: buttons
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: number.technics_remote_research_subdevice
+      name: Subdevice
+      features:
+      - type: numeric-input
+        style: buttons
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: number.technics_remote_research_function
+      name: Function
+      features:
+      - type: numeric-input
+        style: buttons
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: number.technics_remote_research_scan_interval
+      name: Scan interval
+      features:
+      - type: numeric-input
+        style: slider
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: switch.technics_remote_research_scan
+      name: Scan
+      features:
+      - type: toggle
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: button.technics_remote_research_send_code
+      name: Send code
+      icon: mdi:send
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_research_send_code
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_research_send_3_times
+      name: Send 3×
+      icon: mdi:send-variant
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_research_send_3_times
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2
+    - type: tile
+      entity: button.technics_remote_research_function_1_and_send
+      name: Function +1 & send
+      icon: mdi:skip-next
+      vertical: true
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.technics_remote_research_function_1_and_send
+      hold_action:
+        action: none
+      grid_options:
+        columns: 4
+        rows: 2

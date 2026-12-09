@@ -190,9 +190,11 @@ in a lambda in the `send_current` script of `technics-remote.yaml`).
 
 ## Home Assistant
 
-Once the codes are confirmed, add the device in HA (ESPHome devices are
-discovered automatically). An example card is in
-[`homeassistant/dashboard-card.yaml`](homeassistant/dashboard-card.yaml).
+ESPHome devices are discovered automatically (Settings > Devices & services).
+A ready-made dashboard with one section per unit (system, SE-CA1060 amplifier,
+ST-CA1060 tuner, number keys, SL-CA1060 CD, RS-CA1060 deck) and a separate
+"Code research" view is in
+[`homeassistant/dashboard.yaml`](homeassistant/dashboard.yaml).
 
 ## Development
 
