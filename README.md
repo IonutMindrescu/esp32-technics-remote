@@ -21,7 +21,7 @@ codes are not published anywhere. That is why the firmware has two parts:
 |---|---|
 | ESP32-C3 SuperMini | USB-C |
 | KY-005 (940 nm IR transmitter) | ~1–3 m range when driven directly from a GPIO |
-| 3D-printed case | [`hardware/case/case_v4.stl`](hardware/case/case_v4.stl) |
+| 3D-printed case | [`hardware/case/ir_case.stl`](hardware/case/ir_case.stl) |
 
 ## Wiring
 
@@ -60,9 +60,9 @@ The KY-005 uses `GPIO4`, `GND` and `3V3` (right side). The on-board LED
 
 ## Case
 
-![Case v4](hardware/case/case_v4.png)
+![Case](hardware/case/ir_case.png)
 
-[`hardware/case/case_v4.stl`](hardware/case/case_v4.stl) contains both printed
+[`hardware/case/ir_case.stl`](hardware/case/ir_case.stl) contains both printed
 parts in one file: the enclosure, whose round opening on top holds the IR
 LED, and the base plate, whose slot gives access to the USB-C port. The whole layout fits in about 23 × 46 × 25.5 mm.
 
