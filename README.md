@@ -191,10 +191,10 @@ in a lambda in the `send_current` script of `technics-remote.yaml`).
 ## Home Assistant
 
 ESPHome devices are discovered automatically (Settings > Devices & services).
-A ready-made dashboard with one section per unit (system, SE-CA1060 amplifier,
-ST-CA1060 tuner, number keys, SL-CA1060 CD, RS-CA1060 deck) and a separate
-"Code research" view is in
-[`homeassistant/dashboard.yaml`](homeassistant/dashboard.yaml).
+A ready-made dashboard is in [`homeassistant/dashboard.yaml`](homeassistant/dashboard.yaml).
+It has three views: a compact, phone-friendly "Remote" laid out like a handset,
+"All controls" with one section per unit (system, SE-CA1060 amplifier,
+ST-CA1060 tuner, number keys, SL-CA1060 CD, RS-CA1060 deck), and "Code research".
 
 ## Development
 
