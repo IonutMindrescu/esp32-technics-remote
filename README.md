@@ -64,8 +64,20 @@ Generate the API key with:
 python3 -c "import secrets,base64;print(base64.b64encode(secrets.token_bytes(32)).decode())"
 ```
 
-Alternatively, copy the YAML and `include/panasonic_code.h` into the ESPHome
-add-on in Home Assistant.
+### Using the ESPHome add-on in Home Assistant
+
+The YAML is self-contained (no extra files), so it can be used from the
+ESPHome add-on:
+
+1. Create (or open) the `technics-remote` device in the add-on and keep the
+   lines it generated for your board: `api` encryption key, `wifi`, `ap`
+   password.
+2. Replace the rest of the file with everything from `technics-remote.yaml`,
+   starting at the `web_server:` section.
+3. Make sure the `esphome:` block has `name: technics-remote` and the `esp32:`
+   block has `variant: esp32c3`, `flash_size: 4MB`, `framework: type: esp-idf`.
+4. Install. The first flash can be done over USB from the add-on; later ones
+   go over Wi-Fi.
 
 ## Testing from a browser (no HA needed)
 
@@ -90,8 +102,8 @@ there. The live log is on the same page, or run
 ## Codes
 
 Encoding: `address 0x4004`; the command is computed from
-device/subdevice/function by `tools/panasonic_code.py` (same logic in
-`include/panasonic_code.h`).
+device/subdevice/function by `tools/panasonic_code.py` (the same logic runs
+in a lambda in the `send_current` script of `technics-remote.yaml`).
 
 | Button | Device | Subdevice | Function | ESPHome command | IRDB source | Confirmed |
 |---|---|---|---|---|---|---|

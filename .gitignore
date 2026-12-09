@@ -2,3 +2,4 @@ secrets.yaml
 .esphome/
 __pycache__/
 .pytest_cache/
+technics-remote.ha.yaml

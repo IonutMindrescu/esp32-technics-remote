@@ -13,11 +13,10 @@ substitutions:
 esphome:
   name: ${name}
   friendly_name: ${friendly_name}
-  includes:
-    - include/panasonic_code.h
 
 esp32:
-  board: esp32-c3-devkitm-1
+  variant: esp32c3
+  flash_size: 4MB
   framework:
     type: esp-idf
 
@@ -112,6 +111,11 @@ number:
     mode: slider
     entity_category: config
 
+globals:
+  - id: ir_cmd
+    type: uint32_t
+    initial_value: '0'
+
 text_sensor:
   - platform: template
     id: last_code
@@ -122,18 +126,29 @@ script:
   - id: send_current
     mode: queued
     then:
+      # IRDB Panasonic (device, subdevice, function) -> ESPHome command:
+      # each byte bit-reversed (IRDB is LSB-first), last byte = XOR checksum.
+      # Same logic as tools/panasonic_code.py (covered by tests/).
+      - lambda: |-
+          auto rev8 = [](uint8_t v) -> uint8_t {
+            uint8_t r = 0;
+            for (int i = 0; i < 8; i++) { r = (r << 1) | (v & 1); v >>= 1; }
+            return r;
+          };
+          uint8_t d = rev8((uint8_t) id(ir_device).state);
+          uint8_t s = rev8((uint8_t) id(ir_subdevice).state);
+          uint8_t f = rev8((uint8_t) id(ir_function).state);
+          id(ir_cmd) = (uint32_t) d << 24 | (uint32_t) s << 16 | (uint32_t) f << 8 | (uint8_t) (d ^ s ^ f);
       - remote_transmitter.transmit_panasonic:
           address: 0x4004
-          command: !lambda |-
-            return panasonic_command((uint8_t) id(ir_device).state,
-                                     (uint8_t) id(ir_subdevice).state,
-                                     (uint8_t) id(ir_function).state);
+          command: !lambda 'return id(ir_cmd);'
       - text_sensor.template.publish:
           id: last_code
           state: !lambda |-
             char buf[48];
-            uint8_t d = id(ir_device).state, s = id(ir_subdevice).state, f = id(ir_function).state;
-            snprintf(buf, sizeof(buf), "%u/%u/%u (0x%08X)", d, s, f, (unsigned) panasonic_command(d, s, f));
+            snprintf(buf, sizeof(buf), "%u/%u/%u (0x%08X)",
+                     (unsigned) id(ir_device).state, (unsigned) id(ir_subdevice).state,
+                     (unsigned) id(ir_function).state, (unsigned) id(ir_cmd));
             ESP_LOGI("ir", "Sent %s", buf);
             return std::string(buf);
 
