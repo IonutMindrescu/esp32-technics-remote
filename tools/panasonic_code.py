@@ -29,10 +29,8 @@ CANDIDATES = [
     ("Key 0", 160, 28, 25, _CH144),
     ("Key >10", 160, 28, 132, _CH144),
     # SE-CA1060 amplifier / input selector
-    # On the SC-CA1060 the volume codes are swapped compared to the LIRC
-    # labels (LIRC: 32 = up, 33 = down); verified on the real system.
-    ("Volume up", 160, 0, 33, _CH144),
-    ("Volume down", 160, 0, 32, _CH144),
+    ("Volume up", 160, 0, 32, _CH144),
+    ("Volume down", 160, 0, 33, _CH144),
     ("Mute", 160, 0, 50, _CH144),
     ("Balance left", 160, 0, 38, _CH144),
     ("Balance right", 160, 0, 39, _CH144),

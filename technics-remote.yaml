@@ -330,12 +330,12 @@ button:
     name: "Volume up"
     icon: mdi:remote
     on_press:
-      - script.execute: {id: send_code, label: "Volume up", device: 160, subdevice: 0, function: 33}
+      - script.execute: {id: send_code, label: "Volume up", device: 160, subdevice: 0, function: 32}
   - platform: template
     name: "Volume down"
     icon: mdi:remote
     on_press:
-      - script.execute: {id: send_code, label: "Volume down", device: 160, subdevice: 0, function: 32}
+      - script.execute: {id: send_code, label: "Volume down", device: 160, subdevice: 0, function: 33}
   - platform: template
     name: "Mute"
     icon: mdi:remote

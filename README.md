@@ -111,8 +111,7 @@ RAK-CH143WH. All 1990s Technics remotes found share one code family
 shared 10-key pad (CD track / tuner preset numbers).
 
 1. Aim the IR LED at the "SENSOR" window of the ST-CA1060 tuner, 10–30 cm away.
-2. Confirmed on the SC-CA1060: **Power**, **Volume up / down** (on this
-   system 33 = up and 32 = down, the reverse of the LIRC labels), **Mute**
+2. Confirmed on the SC-CA1060: **Power**, **Volume up / down**, **Mute**
    (fades the volume down / back up) and **Tuner band** (AM/FM). Try the
    other buttons and mark what works.
 3. If nothing reacts, scan: **Research Device** = 160, **Research
@@ -151,8 +150,8 @@ in a lambda in the `send_current` script of `technics-remote.yaml`).
 | Key 9 | 160 | 28 | 24 | `0x05381825` | LIRC technics/RAK-CH144WH | ❔ |
 | Key 0 | 160 | 28 | 25 | `0x053898A5` | LIRC technics/RAK-CH144WH | ❔ |
 | Key >10 | 160 | 28 | 132 | `0x0538211C` | LIRC technics/RAK-CH144WH | ❔ |
-| Volume up | 160 | 0 | 33 | `0x05008481` | LIRC technics/RAK-CH144WH | ✅ |
-| Volume down | 160 | 0 | 32 | `0x05000401` | LIRC technics/RAK-CH144WH | ✅ |
+| Volume up | 160 | 0 | 32 | `0x05000401` | LIRC technics/RAK-CH144WH | ✅ |
+| Volume down | 160 | 0 | 33 | `0x05008481` | LIRC technics/RAK-CH144WH | ✅ |
 | Mute | 160 | 0 | 50 | `0x05004C49` | LIRC technics/RAK-CH144WH | ✅ |
 | Balance left | 160 | 0 | 38 | `0x05006461` | LIRC technics/RAK-CH144WH | ❔ |
 | Balance right | 160 | 0 | 39 | `0x0500E4E1` | LIRC technics/RAK-CH144WH | ❔ |
@@ -186,7 +185,6 @@ in a lambda in the `send_current` script of `technics-remote.yaml`).
 | Deck pause | 160 | 8 | 6 | `0x05106075` | LIRC technics/RAK_SU129WH | ❔ |
 | Deck rewind | 160 | 8 | 2 | `0x05104055` | LIRC technics/RAK-CH144WH | ❔ |
 | Deck fast forward | 160 | 8 | 3 | `0x0510C0D5` | LIRC technics/RAK-CH144WH | ❔ |
-| Deck record | 160 | 8 | 8 | `0x05101005` | LIRC technics/RAK-CH144WH | ❔ |
 | Deck 1/2 | 160 | 8 | 149 | `0x0510A9BC` | LIRC technics/RAK-CH144WH | ❔ |
 | Deck open/close | 160 | 8 | 1 | `0x05108095` | LIRC technics/RAK-CH745WH | ❔ |
 
