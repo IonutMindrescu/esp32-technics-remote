@@ -210,6 +210,13 @@ prefix: button.technics_remote_                  # button entity id prefix
 last_code: sensor.technics_remote_last_code_sent # sensor shown on the display
 ```
 
+### Apple Home
+
+The stack can also appear in Apple Home as a TV accessory, with the iPhone
+Control Center Remote and the volume buttons working on it. The setup (template
+media player, transport script, Remote key automation, HomeKit accessory mode)
+is in [`homeassistant/apple-home.md`](homeassistant/apple-home.md).
+
 ## Development
 
 ```bash
