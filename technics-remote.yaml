@@ -1,9 +1,9 @@
-# Telecomandă IR pentru sistemul Technics SC-CA1060 (amplificator SE-CA1060)
-# ESP32-C3 SuperMini + emițător IR KY-005 (semnal pe GPIO4)
+# IR remote for the Technics SC-CA1060 system (SE-CA1060 amplifier)
+# ESP32-C3 SuperMini + KY-005 IR transmitter (signal on GPIO4)
 #
-# Codurile Technics nu sunt confirmate: firmware-ul are butoane candidate
-# (din IRDB, sisteme audio Panasonic) și un mod de cercetare
-# (Device / Subdevice / Function + Trimite cod + Scanare).
+# The Technics codes are not confirmed: the firmware has candidate buttons
+# (from IRDB, Panasonic audio systems) and a research mode
+# (Device / Subdevice / Function + Send code + Scan).
 
 substitutions:
   name: technics-remote
@@ -29,7 +29,7 @@ api:
 
 ota:
   - platform: esphome
-    encryption: {}  # folosește aceeași cheie ca api
+    encryption: {}  # reuses the api key
 
 wifi:
   ssid: !secret wifi_ssid
@@ -40,12 +40,12 @@ wifi:
 
 captive_portal:
 
-# Interfață web proprie: http://technics-remote.local (testare fără HA)
+# Built-in web UI: http://technics-remote.local (testing without HA)
 web_server:
   port: 80
   version: 3
 
-# LED-ul albastru de pe SuperMini (GPIO8, activ pe LOW)
+# On-board blue LED of the SuperMini (GPIO8, active LOW)
 status_led:
   pin:
     number: GPIO8
@@ -59,12 +59,12 @@ remote_transmitter:
   non_blocking: false
 
 # ---------------------------------------------------------------------------
-# Mod de cercetare
+# Research mode
 # ---------------------------------------------------------------------------
 number:
   - platform: template
     id: ir_device
-    name: "Cercetare Device"
+    name: "Research Device"
     icon: mdi:numeric
     optimistic: true
     restore_value: true
@@ -76,7 +76,7 @@ number:
     entity_category: config
   - platform: template
     id: ir_subdevice
-    name: "Cercetare Subdevice"
+    name: "Research Subdevice"
     icon: mdi:numeric
     optimistic: true
     restore_value: true
@@ -88,7 +88,7 @@ number:
     entity_category: config
   - platform: template
     id: ir_function
-    name: "Cercetare Function"
+    name: "Research Function"
     icon: mdi:numeric
     optimistic: true
     restore_value: true
@@ -100,7 +100,7 @@ number:
     entity_category: config
   - platform: template
     id: scan_interval
-    name: "Cercetare Interval scanare"
+    name: "Research Scan interval"
     icon: mdi:timer-outline
     unit_of_measurement: s
     optimistic: true
@@ -115,7 +115,7 @@ number:
 text_sensor:
   - platform: template
     id: last_code
-    name: "Ultimul cod trimis"
+    name: "Last code sent"
     icon: mdi:remote
 
 script:
@@ -134,7 +134,7 @@ script:
             char buf[48];
             uint8_t d = id(ir_device).state, s = id(ir_subdevice).state, f = id(ir_function).state;
             snprintf(buf, sizeof(buf), "%u/%u/%u (0x%08X)", d, s, f, (unsigned) panasonic_command(d, s, f));
-            ESP_LOGI("ir", "Trimis %s", buf);
+            ESP_LOGI("ir", "Sent %s", buf);
             return std::string(buf);
 
   - id: scan_loop
@@ -150,7 +150,7 @@ script:
                 condition:
                   lambda: 'return id(ir_function).state >= 255;'
                 then:
-                  - logger.log: "Scanare terminată (Function 255)"
+                  - logger.log: "Scan finished (Function 255)"
                   - switch.turn_off: scan_switch
                 else:
                   - delay: !lambda 'return (uint32_t) (id(scan_interval).state * 1000);'
@@ -165,7 +165,7 @@ script:
 switch:
   - platform: template
     id: scan_switch
-    name: "Cercetare Scanare"
+    name: "Research Scan"
     icon: mdi:radar
     optimistic: true
     restore_mode: ALWAYS_OFF
@@ -176,12 +176,12 @@ switch:
 
 button:
   - platform: template
-    name: "Cercetare Trimite cod"
+    name: "Research Send code"
     icon: mdi:send
     on_press:
       - script.execute: send_current
   - platform: template
-    name: "Cercetare Trimite de 3 ori"
+    name: "Research Send 3 times"
     icon: mdi:send-variant
     on_press:
       - repeat:
@@ -191,7 +191,7 @@ button:
             - script.wait: send_current
             - delay: 150ms
   - platform: template
-    name: "Cercetare Function +1 și trimite"
+    name: "Research Function +1 and send"
     icon: mdi:skip-next
     on_press:
       - number.increment:
@@ -202,8 +202,8 @@ button:
     name: "Restart"
 
   # -------------------------------------------------------------------------
-  # Butoane candidate (IRDB, sisteme audio Panasonic) — de confirmat
-  # Generate cu: python3 tools/panasonic_code.py
+  # Candidate buttons (IRDB, Panasonic audio systems) — to be confirmed
+  # Generated with: python3 tools/panasonic_code.py
   # -------------------------------------------------------------------------
   - platform: template
     name: "RX309 Power"
@@ -216,7 +216,7 @@ button:
           id: last_code
           state: "RX309 Power: 160/194/191 (0x0543FDBB)"
   - platform: template
-    name: "RX309 Volum sus"
+    name: "RX309 Volume up"
     icon: mdi:remote
     on_press:
       - remote_transmitter.transmit_panasonic:
@@ -224,9 +224,9 @@ button:
           command: 0x05430D4B  # 160/194/176
       - text_sensor.template.publish:
           id: last_code
-          state: "RX309 Volum sus: 160/194/176 (0x05430D4B)"
+          state: "RX309 Volume up: 160/194/176 (0x05430D4B)"
   - platform: template
-    name: "RX309 Volum jos"
+    name: "RX309 Volume down"
     icon: mdi:remote
     on_press:
       - remote_transmitter.transmit_panasonic:
@@ -234,7 +234,7 @@ button:
           command: 0x05438DCB  # 160/194/177
       - text_sensor.template.publish:
           id: last_code
-          state: "RX309 Volum jos: 160/194/177 (0x05438DCB)"
+          state: "RX309 Volume down: 160/194/177 (0x05438DCB)"
   - platform: template
     name: "RX309 CD"
     icon: mdi:remote
@@ -286,7 +286,7 @@ button:
           id: last_code
           state: "RX309 CD Stop: 160/194/128 (0x05430147)"
   - platform: template
-    name: "Receiver Volum sus"
+    name: "Receiver Volume up"
     icon: mdi:remote
     on_press:
       - remote_transmitter.transmit_panasonic:
@@ -294,9 +294,9 @@ button:
           command: 0x05000401  # 160/0/32
       - text_sensor.template.publish:
           id: last_code
-          state: "Receiver Volum sus: 160/0/32 (0x05000401)"
+          state: "Receiver Volume up: 160/0/32 (0x05000401)"
   - platform: template
-    name: "Receiver Volum jos"
+    name: "Receiver Volume down"
     icon: mdi:remote
     on_press:
       - remote_transmitter.transmit_panasonic:
@@ -304,7 +304,7 @@ button:
           command: 0x05008481  # 160/0/33
       - text_sensor.template.publish:
           id: last_code
-          state: "Receiver Volum jos: 160/0/33 (0x05008481)"
+          state: "Receiver Volume down: 160/0/33 (0x05008481)"
   - platform: template
     name: "Receiver Mute"
     icon: mdi:remote

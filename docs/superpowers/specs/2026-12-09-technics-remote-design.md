@@ -1,58 +1,60 @@
-# Telecomandă IR pentru Technics SC-CA1060 (ESP32-C3 + ESPHome) — design
+# IR remote for the Technics SC-CA1060 (ESP32-C3 + ESPHome) — design
 
-## De ce
-Sistemul Technics SC-CA1060 (1994: amplificator SE-CA1060, tuner ST-CA1060,
-deck RS-CA1060, CD SL-CA1060) nu mai are telecomanda originală. Vrem să-l
-controlăm din Home Assistant (dashboard + automatizări), unde rulează deja
-~12 dispozitive ESPHome.
+## Why
+The Technics SC-CA1060 system (1994: SE-CA1060 amplifier, ST-CA1060 tuner,
+RS-CA1060 cassette deck, SL-CA1060 CD player) no longer has its original
+remote. The goal is to control it from Home Assistant (dashboard and
+automations), where ~12 ESPHome devices already run.
 
-## Obiective
-- ESP32-C3 SuperMini + modul emițător IR KY-005, firmware ESPHome.
-- Butoane în HA pentru funcțiile de bază (Power, Volum +/-, Mute, surse).
-- **Mod de cercetare** a codurilor, pentru că nu avem telecomanda și codurile
-  exacte nu sunt publice: trimitere manuală a unui cod ales și scanare
-  automată a funcțiilor 0–255 pentru un device/subdevice dat.
-- Testare fără HA, din browser, prin `web_server` ESPHome.
-- Repo GitHub (privat) cu YAML, README, schemă de conectare, tabel de coduri
-  confirmate.
+## Goals
+- ESP32-C3 SuperMini + KY-005 IR transmitter module, ESPHome firmware.
+- HA buttons for the basic functions (Power, Volume up/down, Mute, sources).
+- **Research mode** for the codes, since there is no remote to read and the
+  exact codes are not published: manually send a chosen code, and
+  automatically scan functions 0–255 for a given device/subdevice.
+- Testing without HA, from a browser, via the ESPHome `web_server`.
+- GitHub repo with the YAML, README, wiring diagram and a table of confirmed
+  codes. All repo content in English.
 
-## Non-obiective
-- Firmware separat în PlatformIO/Arduino (ESPHome acoperă și testarea).
-- Receptor IR / învățare coduri (nu există telecomandă de citit).
-- Butoane fizice pe dispozitiv.
+## Non-goals
+- A separate PlatformIO/Arduino firmware (ESPHome covers testing too).
+- IR receiver / code learning (there is no remote to read).
+- Physical buttons on the device.
 
-## Constrângeri
-- Codurile Technics nu sunt confirmate. Technics = Panasonic, protocol
-  Panasonic/Kaseikyo 48 biți (vendor 0x4004). Candidați din IRDB:
+## Constraints
+- The Technics codes are not confirmed. Technics = Panasonic, Panasonic/Kaseikyo
+  48-bit protocol (vendor 0x4004). Candidates from IRDB:
   - `Panasonic/Unknown_RAK-RX309W` (device 160, subdevice 194): Power 191,
     Vol+ 176, Vol- 177, CD 182, Deck 173, Tuner band 184 …
   - `Panasonic/Receiver` (160/0: Vol+ 32, Vol- 33, Mute 50, Aux 154;
     160/4: Tuner 164; 160/28: Power off 61).
-- Sistemul trebuie să aibă senzor IR (de verificat pe panoul frontal).
-- KY-005 legat direct la GPIO → rază ~1–3 m. Dacă nu ajunge, se adaugă un
-  tranzistor (îmbunătățire ulterioară).
+- The system must have an IR sensor (check the front panel).
+- KY-005 driven directly from a GPIO → ~1–3 m range. If that is not enough,
+  add a transistor (later improvement).
 
-## Abordări considerate
-1. **ESPHome direct, cu mod de cercetare + web_server** — ALEASĂ. Un singur
-   firmware pentru test și pentru HA; OTA după prima încărcare.
-2. PlatformIO întâi pentru teste prin serial, apoi ESPHome — respinsă: dublează
-   munca, nu aduce nimic în plus.
-3. Blaster IR comercial (Broadlink) — respinsă: nu folosește ESP32-ul, nu e
-   proiect propriu.
+## Approaches considered
+1. **ESPHome directly, with research mode + web_server** — CHOSEN. One firmware
+   for testing and for HA; OTA after the first flash.
+2. PlatformIO first for serial testing, then ESPHome — rejected: duplicates
+   the work and adds nothing.
+3. Commercial IR blaster (Broadlink) — rejected: does not use the ESP32 and is
+   not a project of its own.
 
 ## Design
-- Placă: `esp32-c3-devkitm-1`; KY-005 S → GPIO4, `+`/middle → 3V3, `-` → GND.
-- Codificare Panasonic în ESPHome: `address: 0x4004`,
+- Board: `esp32-c3-devkitm-1`; KY-005 S → GPIO4, `+`/middle → 3V3, `-` → GND.
+- Panasonic encoding in ESPHome: `address: 0x4004`,
   `command = rev(D)<<24 | rev(S)<<16 | rev(F)<<8 | (rev(D)^rev(S)^rev(F))`,
-  `rev` = inversarea biților unui octet (IRDB dă valori LSB-first).
-  Verificare: TV Power IRDB 128/0/61 → `0x0100BCBD` (cod Panasonic cunoscut).
-- Entități de cercetare: number `Device`, `Subdevice`, `Function`; buton
-  `Trimite cod`; switch `Scanare` (trimite Function curent, apoi +1 la fiecare
-  interval, se oprește la 255); number `Interval scanare` (s); text_sensor
-  `Ultimul cod trimis`; buton `Repetă de 3 ori`.
-- Butoane candidate: cele de mai sus, prefixate cu setul (ex. „RX309 Power”).
-- Secretele în `secrets.yaml` (ignorat de git), cu `secrets.example.yaml`.
+  where `rev` reverses the bits of a byte (IRDB values are LSB-first).
+  Check: IRDB TV Power 128/0/61 → `0x0100BCBD` (a known Panasonic code).
+- Research entities: numbers `Research Device`, `Research Subdevice`,
+  `Research Function`, `Research Scan interval` (s); button `Research Send
+  code`; switch `Research Scan` (sends the current Function, then +1 every
+  interval, stops at 255); text sensor `Last code sent`; button `Research
+  Send 3 times`.
+- Candidate buttons: the ones above, prefixed with their set (e.g.
+  "RX309 Power").
+- Secrets in `secrets.yaml` (git-ignored), with `secrets.example.yaml`.
 
-## Lăsat în seama implementării
-- Numele exacte ale entităților, intervalul implicit al scanării (2 s).
-- Dashboard card exemplu pentru HA.
+## Left to the implementation
+- Exact entity names, default scan interval (2 s).
+- Example HA dashboard card.

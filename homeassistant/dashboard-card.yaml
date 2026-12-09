@@ -1,5 +1,5 @@
-# Card exemplu pentru dashboard-ul HA. Ajustează entity_id-urile după ce
-# confirmi codurile și redenumești butoanele.
+# Example card for a Home Assistant dashboard. Adjust the entity_ids once the
+# codes are confirmed and the buttons are renamed.
 type: vertical-stack
 cards:
   - type: grid
@@ -13,18 +13,18 @@ cards:
       - type: button
         name: Vol -
         icon: mdi:volume-minus
-        tap_action: {action: perform-action, perform_action: button.press, target: {entity_id: button.technics_remote_rx309_volum_jos}}
+        tap_action: {action: perform-action, perform_action: button.press, target: {entity_id: button.technics_remote_rx309_volume_down}}
       - type: button
         name: Vol +
         icon: mdi:volume-plus
-        tap_action: {action: perform-action, perform_action: button.press, target: {entity_id: button.technics_remote_rx309_volum_sus}}
+        tap_action: {action: perform-action, perform_action: button.press, target: {entity_id: button.technics_remote_rx309_volume_up}}
   - type: entities
-    title: Cercetare coduri IR
+    title: IR code research
     entities:
-      - number.technics_remote_cercetare_device
-      - number.technics_remote_cercetare_subdevice
-      - number.technics_remote_cercetare_function
-      - number.technics_remote_cercetare_interval_scanare
-      - switch.technics_remote_cercetare_scanare
-      - button.technics_remote_cercetare_trimite_cod
-      - sensor.technics_remote_ultimul_cod_trimis
+      - number.technics_remote_research_device
+      - number.technics_remote_research_subdevice
+      - number.technics_remote_research_function
+      - number.technics_remote_research_scan_interval
+      - switch.technics_remote_research_scan
+      - button.technics_remote_research_send_code
+      - sensor.technics_remote_last_code_sent

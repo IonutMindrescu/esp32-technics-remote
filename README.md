@@ -1,92 +1,95 @@
 # ESP32 Technics Remote
 
-Telecomandă IR pentru sistemul **Technics SC-CA1060** (1994: amplificator
-SE-CA1060, tuner ST-CA1060, deck RS-CA1060, CD SL-CA1060), construită cu un
-**ESP32-C3 SuperMini** și un emițător IR **KY-005**, pe **ESPHome**, controlată
-din **Home Assistant** sau direct din browser.
+An infrared remote for the **Technics SC-CA1060** hi-fi system (1994:
+SE-CA1060 amplifier, ST-CA1060 tuner, RS-CA1060 cassette deck, SL-CA1060 CD
+player), built with an **ESP32-C3 SuperMini** and a **KY-005** IR transmitter
+on **ESPHome**, controlled from **Home Assistant** or straight from a browser.
 
-Telecomanda originală (probabil RAK-CH143WH / RAK-CH729WH) lipsește, iar
-codurile ei nu sunt publice. De aceea firmware-ul are două părți:
+The original remote (probably RAK-CH143WH or RAK-CH729WH) is missing, and its
+codes are not published anywhere. That is why the firmware has two parts:
 
-1. **Butoane candidate**: coduri Panasonic din [IRDB](https://github.com/probonopd/irdb/tree/master/codes/Panasonic)
-   pentru sisteme audio din aceeași perioadă (Technics = Panasonic, același protocol).
-2. **Mod de cercetare**: trimiți orice cod (Device / Subdevice / Function) sau
-   scanezi automat toate funcțiile 0–255 și observi la ce reacționează sistemul.
+1. **Candidate buttons**: Panasonic codes from
+   [IRDB](https://github.com/probonopd/irdb/tree/master/codes/Panasonic) for
+   audio systems of the same era (Technics is a Panasonic brand and uses the
+   same protocol).
+2. **Research mode**: send any code (Device / Subdevice / Function), or scan
+   all functions 0–255 automatically and watch what the system reacts to.
 
-## Piese
+## Parts
 
-| Piesă | Note |
+| Part | Notes |
 |---|---|
 | ESP32-C3 SuperMini | USB-C |
-| KY-005 (emițător IR 940 nm) | rază ~1–3 m legat direct la GPIO |
+| KY-005 (940 nm IR transmitter) | ~1–3 m range when driven directly from a GPIO |
 
-## Conectare
+## Wiring
 
 ```
-KY-005            ESP32-C3 SuperMini
-  S   (semnal) ──── GPIO4
-  +   (mijloc) ──── 3V3
+KY-005             ESP32-C3 SuperMini
+  S   (signal) ──── GPIO4
+  +   (middle) ──── 3V3
   -            ──── GND
 ```
 
-Îndreaptă LED-ul IR spre senzorul de telecomandă de pe panoul frontal
-(fereastra „REMOTE SENSOR”). Dacă raza e prea mică, LED-ul poate fi comandat
-printr-un tranzistor (2N2222 + rezistor ~33 Ω, alimentat din 5V).
+Point the IR LED at the remote sensor window on the front panel. If the range
+is too short, drive the LED through a transistor (2N2222 + ~33 Ω resistor,
+powered from 5V).
 
-## Instalare
+## Installation
 
 ```bash
-cp secrets.example.yaml secrets.yaml      # completează Wi-Fi și cheia API
+cp secrets.example.yaml secrets.yaml      # fill in Wi-Fi and the API key
 pip install esphome
-esphome run technics-remote.yaml          # prima dată pe USB, apoi OTA prin Wi-Fi
+esphome run technics-remote.yaml          # USB the first time, then OTA over Wi-Fi
 ```
 
-Cheia API se generează cu:
+Generate the API key with:
 
 ```bash
 python3 -c "import secrets,base64;print(base64.b64encode(secrets.token_bytes(32)).decode())"
 ```
 
-Alternativ: copiază YAML-ul și `include/panasonic_code.h` în add-on-ul
-ESPHome din Home Assistant.
+Alternatively, copy the YAML and `include/panasonic_code.h` into the ESPHome
+add-on in Home Assistant.
 
-## Testare din browser (fără HA)
+## Testing from a browser (no HA needed)
 
-Deschide `http://technics-remote.local`. Toate butoanele și entitățile de
-cercetare apar acolo. Log-ul live e pe aceeași pagină sau cu
+Open `http://technics-remote.local`. All buttons and research entities are
+there. The live log is on the same page, or run
 `esphome logs technics-remote.yaml`.
 
-## Cum găsești codurile
+## Finding the codes
 
-1. Pune sistemul în standby, cu ESP-ul la 1–2 m de senzor.
-2. Încearcă întâi butoanele candidate (**RX309 …**, **Receiver …**).
-3. Dacă nu reacționează nimic, setează **Cercetare Device** = 160,
-   **Subdevice** = 194, **Function** = 0, **Interval** = 2 s și pornește
-   **Cercetare Scanare**. Urmărește sistemul; când reacționează, oprește
-   scanarea. **Ultimul cod trimis** arată codul (din cauza intervalului, poate
-   fi cel de dinainte). Confirmă cu **Cercetare Trimite cod**.
-4. Încearcă și alte subdevice-uri (0, 4, 28, apoi restul 0–255) și alte
-   device-uri (de ex. 160–170).
-5. Notează codurile găsite în tabelul de mai jos și adaugă-le ca butoane fixe
-   în `technics-remote.yaml`.
+1. Put the system in standby, with the ESP 1–2 m from the sensor.
+2. Try the candidate buttons first (**RX309 …**, **Receiver …**).
+3. If nothing reacts, set **Research Device** = 160, **Research Subdevice** =
+   194, **Research Function** = 0, **Research Scan interval** = 2 s and turn
+   on **Research Scan**. Watch the system; when it reacts, stop the scan.
+   **Last code sent** shows the code (because of the interval it may be the
+   one before it). Confirm it with **Research Send code**.
+4. Also try other subdevices (0, 4, 28, then the rest of 0–255) and other
+   devices (e.g. 160–170).
+5. Record the codes you find in the table below and add them as fixed buttons
+   in `technics-remote.yaml`.
 
-## Coduri
+## Codes
 
-Codificare: `address 0x4004`, comanda calculată din device/subdevice/function de
-`tools/panasonic_code.py` (aceeași logică în `include/panasonic_code.h`).
+Encoding: `address 0x4004`; the command is computed from
+device/subdevice/function by `tools/panasonic_code.py` (same logic in
+`include/panasonic_code.h`).
 
-| Buton | Device | Subdevice | Function | Comandă ESPHome | Sursă IRDB | Confirmat |
+| Button | Device | Subdevice | Function | ESPHome command | IRDB source | Confirmed |
 |---|---|---|---|---|---|---|
 | RX309 Power | 160 | 194 | 191 | `0x0543FDBB` | Panasonic/Unknown_RAK-RX309W | ❔ |
-| RX309 Volum sus | 160 | 194 | 176 | `0x05430D4B` | Panasonic/Unknown_RAK-RX309W | ❔ |
-| RX309 Volum jos | 160 | 194 | 177 | `0x05438DCB` | Panasonic/Unknown_RAK-RX309W | ❔ |
+| RX309 Volume up | 160 | 194 | 176 | `0x05430D4B` | Panasonic/Unknown_RAK-RX309W | ❔ |
+| RX309 Volume down | 160 | 194 | 177 | `0x05438DCB` | Panasonic/Unknown_RAK-RX309W | ❔ |
 | RX309 CD | 160 | 194 | 182 | `0x05436D2B` | Panasonic/Unknown_RAK-RX309W | ❔ |
 | RX309 Deck | 160 | 194 | 173 | `0x0543B5F3` | Panasonic/Unknown_RAK-RX309W | ❔ |
 | RX309 Tuner band | 160 | 194 | 184 | `0x05431D5B` | Panasonic/Unknown_RAK-RX309W | ❔ |
 | RX309 CD Play | 160 | 194 | 135 | `0x0543E1A7` | Panasonic/Unknown_RAK-RX309W | ❔ |
 | RX309 CD Stop | 160 | 194 | 128 | `0x05430147` | Panasonic/Unknown_RAK-RX309W | ❔ |
-| Receiver Volum sus | 160 | 0 | 32 | `0x05000401` | Panasonic/Receiver | ❔ |
-| Receiver Volum jos | 160 | 0 | 33 | `0x05008481` | Panasonic/Receiver | ❔ |
+| Receiver Volume up | 160 | 0 | 32 | `0x05000401` | Panasonic/Receiver | ❔ |
+| Receiver Volume down | 160 | 0 | 33 | `0x05008481` | Panasonic/Receiver | ❔ |
 | Receiver Mute | 160 | 0 | 50 | `0x05004C49` | Panasonic/Receiver | ❔ |
 | Receiver Aux | 160 | 0 | 154 | `0x0500595C` | Panasonic/Receiver | ❔ |
 | Receiver Tuner | 160 | 4 | 164 | `0x05202500` | Panasonic/Receiver | ❔ |
@@ -94,12 +97,12 @@ Codificare: `address 0x4004`, comanda calculată din device/subdevice/function d
 
 ## Home Assistant
 
-După ce codurile sunt confirmate, adaugă dispozitivul în HA (ESPHome îl
-descoperă automat). Un card de exemplu e în
+Once the codes are confirmed, add the device in HA (ESPHome devices are
+discovered automatically). An example card is in
 [`homeassistant/dashboard-card.yaml`](homeassistant/dashboard-card.yaml).
 
-## Dezvoltare
+## Development
 
 ```bash
-python3 -m pytest tests -q    # testează codificarea Panasonic
+python3 -m pytest tests -q    # tests the Panasonic encoding
 ```
