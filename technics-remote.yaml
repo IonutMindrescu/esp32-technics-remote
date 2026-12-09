@@ -184,9 +184,13 @@ switch:
     icon: mdi:radar
     optimistic: true
     restore_mode: ALWAYS_OFF
-    turn_on_action:
+    # on_turn_on (not turn_on_action): it fires after the state is ON, so the
+    # scan loop's `switch.is_on` check passes. turn_on_action runs before an
+    # optimistic switch publishes its new state, which made the loop exit
+    # immediately.
+    on_turn_on:
       - script.execute: scan_loop
-    turn_off_action:
+    on_turn_off:
       - script.stop: scan_loop
 
 button:
