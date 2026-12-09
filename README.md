@@ -103,17 +103,23 @@ there. The live log is on the same page, or run
 
 ## Finding the codes
 
-1. Put the system in standby, with the ESP 1–2 m from the sensor.
-2. Try the candidate buttons first (**RX309 …**, **Receiver …**).
-3. If nothing reacts, set **Research Device** = 160, **Research Subdevice** =
-   194, **Research Function** = 0, **Research Scan interval** = 2 s and turn
-   on **Research Scan**. Watch the system; when it reacts, stop the scan.
-   **Last code sent** shows the code (because of the interval it may be the
-   one before it). Confirm it with **Research Send code**.
-4. Also try other subdevices (0, 4, 28, then the rest of 0–255) and other
-   devices (e.g. 160–170).
-5. Record the codes you find in the table below and add them as fixed buttons
-   in `technics-remote.yaml`.
+The candidate codes come from the LIRC configs of Technics remotes of the same
+era. The closest one is **RAK-CH144WH**, a sibling of the SC-CA1060's
+RAK-CH143WH. All 1990s Technics remotes found share one code family
+(device 160): `160/0` amplifier (volume, mute, inputs), `160/28` system power,
+`160/4` tuner, `160/8` cassette deck, `160/10` CD.
+
+1. Aim the IR LED at the "SENSOR" window of the ST-CA1060 tuner, 10–30 cm away.
+2. Try **Power**, then **Volume up / down** and **Mute**. If Power does nothing,
+   try **Power alt SC** and **Power alt SU**; the **Alt 160-194** buttons are
+   the Panasonic mini-system family, kept as a last fallback.
+3. If nothing reacts, scan: **Research Device** = 160, **Research
+   Subdevice** = 0 (then 28, 4, 10, 8), **Research Function** = 0,
+   **Research Scan interval** = 2 s, and turn on **Research Scan**. When the
+   system reacts, stop the scan. **Last code sent** shows the code (because
+   of the interval it may be the one before it). Confirm it with **Research
+   Send code**.
+4. Record confirmed codes in the table below (Confirmed column).
 
 ## Codes
 
@@ -121,22 +127,42 @@ Encoding: `address 0x4004`; the command is computed from
 device/subdevice/function by `tools/panasonic_code.py` (the same logic runs
 in a lambda in the `send_current` script of `technics-remote.yaml`).
 
-| Button | Device | Subdevice | Function | ESPHome command | IRDB source | Confirmed |
+| Button | Device | Subdevice | Function | ESPHome command | Source | Confirmed |
 |---|---|---|---|---|---|---|
-| RX309 Power | 160 | 194 | 191 | `0x0543FDBB` | Panasonic/Unknown_RAK-RX309W | ❔ |
-| RX309 Volume up | 160 | 194 | 176 | `0x05430D4B` | Panasonic/Unknown_RAK-RX309W | ❔ |
-| RX309 Volume down | 160 | 194 | 177 | `0x05438DCB` | Panasonic/Unknown_RAK-RX309W | ❔ |
-| RX309 CD | 160 | 194 | 182 | `0x05436D2B` | Panasonic/Unknown_RAK-RX309W | ❔ |
-| RX309 Deck | 160 | 194 | 173 | `0x0543B5F3` | Panasonic/Unknown_RAK-RX309W | ❔ |
-| RX309 Tuner band | 160 | 194 | 184 | `0x05431D5B` | Panasonic/Unknown_RAK-RX309W | ❔ |
-| RX309 CD Play | 160 | 194 | 135 | `0x0543E1A7` | Panasonic/Unknown_RAK-RX309W | ❔ |
-| RX309 CD Stop | 160 | 194 | 128 | `0x05430147` | Panasonic/Unknown_RAK-RX309W | ❔ |
-| Receiver Volume up | 160 | 0 | 32 | `0x05000401` | Panasonic/Receiver | ❔ |
-| Receiver Volume down | 160 | 0 | 33 | `0x05008481` | Panasonic/Receiver | ❔ |
-| Receiver Mute | 160 | 0 | 50 | `0x05004C49` | Panasonic/Receiver | ❔ |
-| Receiver Aux | 160 | 0 | 154 | `0x0500595C` | Panasonic/Receiver | ❔ |
-| Receiver Tuner | 160 | 4 | 164 | `0x05202500` | Panasonic/Receiver | ❔ |
-| Receiver Power off | 160 | 28 | 61 | `0x0538BC81` | Panasonic/Receiver | ❔ |
+| Power | 160 | 28 | 61 | `0x0538BC81` | LIRC technics/RAK-CH144WH | ❔ |
+| Power alt SC | 160 | 4 | 61 | `0x0520BC99` | LIRC technics/RAK-SC304W | ❔ |
+| Power alt SU | 160 | 0 | 61 | `0x0500BCB9` | LIRC technics/RAK_SU129WH | ❔ |
+| Sleep | 160 | 28 | 150 | `0x05386954` | LIRC technics/RAK-CH144WH | ❔ |
+| Volume up | 160 | 0 | 32 | `0x05000401` | LIRC technics/RAK-CH144WH | ❔ |
+| Volume down | 160 | 0 | 33 | `0x05008481` | LIRC technics/RAK-CH144WH | ❔ |
+| Mute | 160 | 0 | 50 | `0x05004C49` | LIRC technics/RAK-CH144WH | ❔ |
+| Balance left | 160 | 0 | 38 | `0x05006461` | LIRC technics/RAK-CH144WH | ❔ |
+| Balance right | 160 | 0 | 39 | `0x0500E4E1` | LIRC technics/RAK-CH144WH | ❔ |
+| Input CD | 160 | 0 | 148 | `0x0500292C` | LIRC technics/RAK-CH144WH | ❔ |
+| Input Tuner | 160 | 0 | 146 | `0x0500494C` | LIRC technics/RAK-SU301W | ❔ |
+| Input Tape | 160 | 0 | 150 | `0x0500696C` | LIRC technics/RAK-CH215WH | ❔ |
+| Input Aux | 160 | 0 | 154 | `0x0500595C` | LIRC technics/RAK_SU129WH | ❔ |
+| Input Phono | 160 | 0 | 144 | `0x0500090C` | LIRC technics/RAK_SU129WH | ❔ |
+| Tuner band | 160 | 4 | 164 | `0x05202500` | LIRC technics/RAK-CH144WH | ❔ |
+| Tuner auto/mono | 160 | 4 | 51 | `0x0520CCE9` | LIRC technics/RAK-CH144WH | ❔ |
+| Tuner preset up | 160 | 4 | 52 | `0x05202C09` | LIRC technics/RAK-SU301W | ❔ |
+| Tuner preset down | 160 | 4 | 53 | `0x0520AC89` | LIRC technics/RAK-SU301W | ❔ |
+| CD play | 160 | 10 | 10 | `0x05505005` | LIRC technics/RAK-CH144WH | ❔ |
+| CD pause | 160 | 10 | 6 | `0x05506035` | LIRC technics/RAK-CH144WH | ❔ |
+| CD stop | 160 | 10 | 0 | `0x05500055` | LIRC technics/RAK-CH144WH | ❔ |
+| CD previous | 160 | 10 | 73 | `0x055092C7` | LIRC technics/RAK-CH144WH | ❔ |
+| CD next | 160 | 10 | 74 | `0x05505207` | LIRC technics/RAK-CH144WH | ❔ |
+| CD open/close | 160 | 10 | 1 | `0x055080D5` | LIRC technics/RAK-SC510W | ❔ |
+| Deck play | 160 | 8 | 10 | `0x05105045` | LIRC technics/RAK-CH144WH | ❔ |
+| Deck play reverse | 160 | 8 | 11 | `0x0510D0C5` | LIRC technics/RAK-CH144WH | ❔ |
+| Deck stop | 160 | 8 | 0 | `0x05100015` | LIRC technics/RAK-CH144WH | ❔ |
+| Deck rewind | 160 | 8 | 2 | `0x05104055` | LIRC technics/RAK-CH144WH | ❔ |
+| Deck fast forward | 160 | 8 | 3 | `0x0510C0D5` | LIRC technics/RAK-CH144WH | ❔ |
+| Deck 1/2 | 160 | 8 | 149 | `0x0510A9BC` | LIRC technics/RAK-CH144WH | ❔ |
+| EQ flat | 160 | 16 | 143 | `0x0508F1FC` | LIRC technics/RAK-CH144WH | ❔ |
+| Alt 160-194 Power | 160 | 194 | 191 | `0x0543FDBB` | IRDB Panasonic/Unknown_RAK-RX309W | ❔ |
+| Alt 160-194 Volume up | 160 | 194 | 176 | `0x05430D4B` | IRDB Panasonic/Unknown_RAK-RX309W | ❔ |
+| Alt 160-194 Volume down | 160 | 194 | 177 | `0x05438DCB` | IRDB Panasonic/Unknown_RAK-RX309W | ❔ |
 
 ## Home Assistant
 

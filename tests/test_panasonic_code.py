@@ -20,3 +20,18 @@ def test_audio_candidate_power():
 def test_out_of_range(args):
     with pytest.raises(ValueError):
         panasonic_command(*args)
+
+
+@pytest.mark.parametrize(
+    "dsf, lirc_command",
+    [
+        # LIRC technics/RAK-CH144WH: pre_data 0x80080A (25 bits) + 23-bit code;
+        # the low 32 bits of the 48-bit frame are the ESPHome command.
+        ((160, 28, 61), 0x0538BC81),  # KEY_POWER   0x38BC81
+        ((160, 0, 32), 0x05000401),  # KEY_VOLUMEUP 0x000401
+        ((160, 0, 50), 0x05004C49),  # MUTING      0x004C49
+        ((160, 10, 10), 0x05505005),  # CD->        0x505005
+    ],
+)
+def test_matches_lirc_technics_codes(dsf, lirc_command):
+    assert panasonic_command(*dsf) == lirc_command

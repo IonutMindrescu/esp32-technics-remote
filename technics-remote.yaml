@@ -79,7 +79,7 @@ number:
     icon: mdi:numeric
     optimistic: true
     restore_value: true
-    initial_value: 194
+    initial_value: 0
     min_value: 0
     max_value: 255
     step: 1
@@ -242,146 +242,176 @@ button:
     name: "Restart"
 
   # -------------------------------------------------------------------------
-  # Candidate buttons (IRDB, Panasonic audio systems) — to be confirmed
-  # Same list as tools/panasonic_code.py (CANDIDATES).
+  # Candidate buttons — Technics 1990s code family, to be confirmed.
+  # Generated with: python3 tools/panasonic_code.py --yaml
   # -------------------------------------------------------------------------
   - platform: template
-    name: "RX309 Power"
+    name: "Power"
     icon: mdi:remote
     on_press:
-      - script.execute:
-          id: send_code
-          label: "RX309 Power"
-          device: 160
-          subdevice: 194
-          function: 191
+      - script.execute: {id: send_code, label: "Power", device: 160, subdevice: 28, function: 61}
   - platform: template
-    name: "RX309 Volume up"
+    name: "Power alt SC"
     icon: mdi:remote
     on_press:
-      - script.execute:
-          id: send_code
-          label: "RX309 Volume up"
-          device: 160
-          subdevice: 194
-          function: 176
+      - script.execute: {id: send_code, label: "Power alt SC", device: 160, subdevice: 4, function: 61}
   - platform: template
-    name: "RX309 Volume down"
+    name: "Power alt SU"
     icon: mdi:remote
     on_press:
-      - script.execute:
-          id: send_code
-          label: "RX309 Volume down"
-          device: 160
-          subdevice: 194
-          function: 177
+      - script.execute: {id: send_code, label: "Power alt SU", device: 160, subdevice: 0, function: 61}
   - platform: template
-    name: "RX309 CD"
+    name: "Sleep"
     icon: mdi:remote
     on_press:
-      - script.execute:
-          id: send_code
-          label: "RX309 CD"
-          device: 160
-          subdevice: 194
-          function: 182
+      - script.execute: {id: send_code, label: "Sleep", device: 160, subdevice: 28, function: 150}
   - platform: template
-    name: "RX309 Deck"
+    name: "Volume up"
     icon: mdi:remote
     on_press:
-      - script.execute:
-          id: send_code
-          label: "RX309 Deck"
-          device: 160
-          subdevice: 194
-          function: 173
+      - script.execute: {id: send_code, label: "Volume up", device: 160, subdevice: 0, function: 32}
   - platform: template
-    name: "RX309 Tuner band"
+    name: "Volume down"
     icon: mdi:remote
     on_press:
-      - script.execute:
-          id: send_code
-          label: "RX309 Tuner band"
-          device: 160
-          subdevice: 194
-          function: 184
+      - script.execute: {id: send_code, label: "Volume down", device: 160, subdevice: 0, function: 33}
   - platform: template
-    name: "RX309 CD Play"
+    name: "Mute"
     icon: mdi:remote
     on_press:
-      - script.execute:
-          id: send_code
-          label: "RX309 CD Play"
-          device: 160
-          subdevice: 194
-          function: 135
+      - script.execute: {id: send_code, label: "Mute", device: 160, subdevice: 0, function: 50}
   - platform: template
-    name: "RX309 CD Stop"
+    name: "Balance left"
     icon: mdi:remote
     on_press:
-      - script.execute:
-          id: send_code
-          label: "RX309 CD Stop"
-          device: 160
-          subdevice: 194
-          function: 128
+      - script.execute: {id: send_code, label: "Balance left", device: 160, subdevice: 0, function: 38}
   - platform: template
-    name: "Receiver Volume up"
+    name: "Balance right"
     icon: mdi:remote
     on_press:
-      - script.execute:
-          id: send_code
-          label: "Receiver Volume up"
-          device: 160
-          subdevice: 0
-          function: 32
+      - script.execute: {id: send_code, label: "Balance right", device: 160, subdevice: 0, function: 39}
   - platform: template
-    name: "Receiver Volume down"
+    name: "Input CD"
     icon: mdi:remote
     on_press:
-      - script.execute:
-          id: send_code
-          label: "Receiver Volume down"
-          device: 160
-          subdevice: 0
-          function: 33
+      - script.execute: {id: send_code, label: "Input CD", device: 160, subdevice: 0, function: 148}
   - platform: template
-    name: "Receiver Mute"
+    name: "Input Tuner"
     icon: mdi:remote
     on_press:
-      - script.execute:
-          id: send_code
-          label: "Receiver Mute"
-          device: 160
-          subdevice: 0
-          function: 50
+      - script.execute: {id: send_code, label: "Input Tuner", device: 160, subdevice: 0, function: 146}
   - platform: template
-    name: "Receiver Aux"
+    name: "Input Tape"
     icon: mdi:remote
     on_press:
-      - script.execute:
-          id: send_code
-          label: "Receiver Aux"
-          device: 160
-          subdevice: 0
-          function: 154
+      - script.execute: {id: send_code, label: "Input Tape", device: 160, subdevice: 0, function: 150}
   - platform: template
-    name: "Receiver Tuner"
+    name: "Input Aux"
     icon: mdi:remote
     on_press:
-      - script.execute:
-          id: send_code
-          label: "Receiver Tuner"
-          device: 160
-          subdevice: 4
-          function: 164
+      - script.execute: {id: send_code, label: "Input Aux", device: 160, subdevice: 0, function: 154}
   - platform: template
-    name: "Receiver Power off"
+    name: "Input Phono"
     icon: mdi:remote
     on_press:
-      - script.execute:
-          id: send_code
-          label: "Receiver Power off"
-          device: 160
-          subdevice: 28
-          function: 61
+      - script.execute: {id: send_code, label: "Input Phono", device: 160, subdevice: 0, function: 144}
+  - platform: template
+    name: "Tuner band"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Tuner band", device: 160, subdevice: 4, function: 164}
+  - platform: template
+    name: "Tuner auto/mono"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Tuner auto/mono", device: 160, subdevice: 4, function: 51}
+  - platform: template
+    name: "Tuner preset up"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Tuner preset up", device: 160, subdevice: 4, function: 52}
+  - platform: template
+    name: "Tuner preset down"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Tuner preset down", device: 160, subdevice: 4, function: 53}
+  - platform: template
+    name: "CD play"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "CD play", device: 160, subdevice: 10, function: 10}
+  - platform: template
+    name: "CD pause"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "CD pause", device: 160, subdevice: 10, function: 6}
+  - platform: template
+    name: "CD stop"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "CD stop", device: 160, subdevice: 10, function: 0}
+  - platform: template
+    name: "CD previous"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "CD previous", device: 160, subdevice: 10, function: 73}
+  - platform: template
+    name: "CD next"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "CD next", device: 160, subdevice: 10, function: 74}
+  - platform: template
+    name: "CD open/close"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "CD open/close", device: 160, subdevice: 10, function: 1}
+  - platform: template
+    name: "Deck play"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Deck play", device: 160, subdevice: 8, function: 10}
+  - platform: template
+    name: "Deck play reverse"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Deck play reverse", device: 160, subdevice: 8, function: 11}
+  - platform: template
+    name: "Deck stop"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Deck stop", device: 160, subdevice: 8, function: 0}
+  - platform: template
+    name: "Deck rewind"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Deck rewind", device: 160, subdevice: 8, function: 2}
+  - platform: template
+    name: "Deck fast forward"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Deck fast forward", device: 160, subdevice: 8, function: 3}
+  - platform: template
+    name: "Deck 1/2"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Deck 1/2", device: 160, subdevice: 8, function: 149}
+  - platform: template
+    name: "EQ flat"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "EQ flat", device: 160, subdevice: 16, function: 143}
+  - platform: template
+    name: "Alt 160-194 Power"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Alt 160-194 Power", device: 160, subdevice: 194, function: 191}
+  - platform: template
+    name: "Alt 160-194 Volume up"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Alt 160-194 Volume up", device: 160, subdevice: 194, function: 176}
+  - platform: template
+    name: "Alt 160-194 Volume down"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Alt 160-194 Volume down", device: 160, subdevice: 194, function: 177}

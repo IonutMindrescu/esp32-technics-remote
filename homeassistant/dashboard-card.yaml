@@ -9,15 +9,15 @@ cards:
       - type: button
         name: Power
         icon: mdi:power
-        tap_action: {action: perform-action, perform_action: button.press, target: {entity_id: button.technics_remote_rx309_power}}
+        tap_action: {action: perform-action, perform_action: button.press, target: {entity_id: button.technics_remote_power}}
       - type: button
         name: Vol -
         icon: mdi:volume-minus
-        tap_action: {action: perform-action, perform_action: button.press, target: {entity_id: button.technics_remote_rx309_volume_down}}
+        tap_action: {action: perform-action, perform_action: button.press, target: {entity_id: button.technics_remote_volume_down}}
       - type: button
         name: Vol +
         icon: mdi:volume-plus
-        tap_action: {action: perform-action, perform_action: button.press, target: {entity_id: button.technics_remote_rx309_volume_up}}
+        tap_action: {action: perform-action, perform_action: button.press, target: {entity_id: button.technics_remote_volume_up}}
   - type: entities
     title: IR code research
     entities:
