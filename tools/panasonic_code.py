@@ -19,8 +19,10 @@ _LIRC = "LIRC technics/RAK-CH144WH"
 CANDIDATES = [
     ("Power", 160, 28, 61, _LIRC),
     ("Sleep", 160, 28, 150, _LIRC),
-    ("Volume up", 160, 0, 32, _LIRC),
-    ("Volume down", 160, 0, 33, _LIRC),
+    # On the SC-CA1060 these are swapped compared to the LIRC labels
+    # (LIRC: 32 = up, 33 = down); verified on the real system.
+    ("Volume up", 160, 0, 33, _LIRC),
+    ("Volume down", 160, 0, 32, _LIRC),
     ("Mute", 160, 0, 50, _LIRC),
     ("Balance left", 160, 0, 38, _LIRC),
     ("Balance right", 160, 0, 39, _LIRC),

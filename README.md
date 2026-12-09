@@ -110,7 +110,8 @@ RAK-CH143WH. All 1990s Technics remotes found share one code family
 `160/4` tuner, `160/8` cassette deck, `160/10` CD.
 
 1. Aim the IR LED at the "SENSOR" window of the ST-CA1060 tuner, 10–30 cm away.
-2. Confirmed on the SC-CA1060: **Power**, **Volume up / down**, **Mute**
+2. Confirmed on the SC-CA1060: **Power**, **Volume up / down** (on this
+   system 33 = up and 32 = down, the reverse of the LIRC labels), **Mute**
    (fades the volume down / back up) and **Tuner band** (AM/FM). Try the
    other buttons and mark what works.
 3. If nothing reacts, scan: **Research Device** = 160, **Research
@@ -131,8 +132,8 @@ in a lambda in the `send_current` script of `technics-remote.yaml`).
 |---|---|---|---|---|---|---|
 | Power | 160 | 28 | 61 | `0x0538BC81` | LIRC technics/RAK-CH144WH | ✅ |
 | Sleep | 160 | 28 | 150 | `0x05386954` | LIRC technics/RAK-CH144WH | ❔ |
-| Volume up | 160 | 0 | 32 | `0x05000401` | LIRC technics/RAK-CH144WH | ✅ |
-| Volume down | 160 | 0 | 33 | `0x05008481` | LIRC technics/RAK-CH144WH | ✅ |
+| Volume up | 160 | 0 | 33 | `0x05008481` | LIRC technics/RAK-CH144WH | ✅ |
+| Volume down | 160 | 0 | 32 | `0x05000401` | LIRC technics/RAK-CH144WH | ✅ |
 | Mute | 160 | 0 | 50 | `0x05004C49` | LIRC technics/RAK-CH144WH | ✅ |
 | Balance left | 160 | 0 | 38 | `0x05006461` | LIRC technics/RAK-CH144WH | ❔ |
 | Balance right | 160 | 0 | 39 | `0x0500E4E1` | LIRC technics/RAK-CH144WH | ❔ |
