@@ -21,7 +21,7 @@ codes are not published anywhere. That is why the firmware has two parts:
 |---|---|
 | ESP32-C3 SuperMini | USB-C |
 | KY-005 (940 nm IR transmitter) | ~1–3 m range when driven directly from a GPIO |
-| 3D-printed case | [`hardware/case/ir_case.stl`](hardware/case/ir_case.stl) |
+| 3D-printed case | [`hardware/case/ir_case.stl`](hardware/case/ir_case.stl), based on [Nate's customizable case](https://makerworld.com/en/models/1606154-customizable-ir-blaster-case-esp32-c3-supermini) |
 
 ## Wiring
 
@@ -65,6 +65,13 @@ The KY-005 uses `GPIO4`, `GND` and `3V3` (right side). The on-board LED
 [`hardware/case/ir_case.stl`](hardware/case/ir_case.stl) contains both printed
 parts in one file: the enclosure, whose round opening on top holds the IR
 LED, and the base plate, whose slot gives access to the USB-C port. The whole layout fits in about 23 × 46 × 25.5 mm.
+
+The case is a modified version of Nate's
+[Customizable IR Blaster Case - ESP32-C3 SuperMini](https://makerworld.com/en/models/1606154-customizable-ir-blaster-case-esp32-c3-supermini)
+on MakerWorld. That model includes an OpenSCAD file, so you can change its
+dimensions there to fit a different LED module, board or wiring. The original
+is licensed under Creative Commons Attribution-ShareAlike (CC BY-SA), and the
+modified STL in this repository is shared under the same license.
 
 ## Installation
 
