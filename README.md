@@ -21,6 +21,7 @@ codes are not published anywhere. That is why the firmware has two parts:
 |---|---|
 | ESP32-C3 SuperMini | USB-C |
 | KY-005 (940 nm IR transmitter) | ~1–3 m range when driven directly from a GPIO |
+| 3D-printed case | [`hardware/case/case_v4.stl`](hardware/case/case_v4.stl) |
 
 ## Wiring
 
@@ -34,6 +35,14 @@ KY-005             ESP32-C3 SuperMini
 Point the IR LED at the remote sensor window on the front panel. If the range
 is too short, drive the LED through a transistor (2N2222 + ~33 Ω resistor,
 powered from 5V).
+
+## Case
+
+![Case v4](hardware/case/case_v4.png)
+
+[`hardware/case/case_v4.stl`](hardware/case/case_v4.stl) contains both printed
+parts in one file: the enclosure (a box with a round opening on top) and the
+base plate (with a slot). The whole layout fits in about 23 × 46 × 25.5 mm.
 
 ## Installation
 
