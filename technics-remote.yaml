@@ -1,0 +1,347 @@
+# Telecomandă IR pentru sistemul Technics SC-CA1060 (amplificator SE-CA1060)
+# ESP32-C3 SuperMini + emițător IR KY-005 (semnal pe GPIO4)
+#
+# Codurile Technics nu sunt confirmate: firmware-ul are butoane candidate
+# (din IRDB, sisteme audio Panasonic) și un mod de cercetare
+# (Device / Subdevice / Function + Trimite cod + Scanare).
+
+substitutions:
+  name: technics-remote
+  friendly_name: Technics Remote
+  ir_pin: GPIO4
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  includes:
+    - include/panasonic_code.h
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    encryption: {}  # folosește aceeași cheie ca api
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "Technics-Remote Fallback"
+    password: !secret fallback_password
+
+captive_portal:
+
+# Interfață web proprie: http://technics-remote.local (testare fără HA)
+web_server:
+  port: 80
+  version: 3
+
+# LED-ul albastru de pe SuperMini (GPIO8, activ pe LOW)
+status_led:
+  pin:
+    number: GPIO8
+    inverted: true
+    ignore_strapping_warning: true
+
+remote_transmitter:
+  id: ir_tx
+  pin: ${ir_pin}
+  carrier_duty_percent: 50%
+  non_blocking: false
+
+# ---------------------------------------------------------------------------
+# Mod de cercetare
+# ---------------------------------------------------------------------------
+number:
+  - platform: template
+    id: ir_device
+    name: "Cercetare Device"
+    icon: mdi:numeric
+    optimistic: true
+    restore_value: true
+    initial_value: 160
+    min_value: 0
+    max_value: 255
+    step: 1
+    mode: box
+    entity_category: config
+  - platform: template
+    id: ir_subdevice
+    name: "Cercetare Subdevice"
+    icon: mdi:numeric
+    optimistic: true
+    restore_value: true
+    initial_value: 194
+    min_value: 0
+    max_value: 255
+    step: 1
+    mode: box
+    entity_category: config
+  - platform: template
+    id: ir_function
+    name: "Cercetare Function"
+    icon: mdi:numeric
+    optimistic: true
+    restore_value: true
+    initial_value: 0
+    min_value: 0
+    max_value: 255
+    step: 1
+    mode: box
+    entity_category: config
+  - platform: template
+    id: scan_interval
+    name: "Cercetare Interval scanare"
+    icon: mdi:timer-outline
+    unit_of_measurement: s
+    optimistic: true
+    restore_value: true
+    initial_value: 2
+    min_value: 1
+    max_value: 10
+    step: 1
+    mode: slider
+    entity_category: config
+
+text_sensor:
+  - platform: template
+    id: last_code
+    name: "Ultimul cod trimis"
+    icon: mdi:remote
+
+script:
+  - id: send_current
+    mode: queued
+    then:
+      - remote_transmitter.transmit_panasonic:
+          address: 0x4004
+          command: !lambda |-
+            return panasonic_command((uint8_t) id(ir_device).state,
+                                     (uint8_t) id(ir_subdevice).state,
+                                     (uint8_t) id(ir_function).state);
+      - text_sensor.template.publish:
+          id: last_code
+          state: !lambda |-
+            char buf[48];
+            uint8_t d = id(ir_device).state, s = id(ir_subdevice).state, f = id(ir_function).state;
+            snprintf(buf, sizeof(buf), "%u/%u/%u (0x%08X)", d, s, f, (unsigned) panasonic_command(d, s, f));
+            ESP_LOGI("ir", "Trimis %s", buf);
+            return std::string(buf);
+
+  - id: scan_loop
+    mode: restart
+    then:
+      - while:
+          condition:
+            switch.is_on: scan_switch
+          then:
+            - script.execute: send_current
+            - script.wait: send_current
+            - if:
+                condition:
+                  lambda: 'return id(ir_function).state >= 255;'
+                then:
+                  - logger.log: "Scanare terminată (Function 255)"
+                  - switch.turn_off: scan_switch
+                else:
+                  - delay: !lambda 'return (uint32_t) (id(scan_interval).state * 1000);'
+                  - if:
+                      condition:
+                        switch.is_on: scan_switch
+                      then:
+                        - number.increment:
+                            id: ir_function
+                            cycle: false
+
+switch:
+  - platform: template
+    id: scan_switch
+    name: "Cercetare Scanare"
+    icon: mdi:radar
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - script.execute: scan_loop
+    turn_off_action:
+      - script.stop: scan_loop
+
+button:
+  - platform: template
+    name: "Cercetare Trimite cod"
+    icon: mdi:send
+    on_press:
+      - script.execute: send_current
+  - platform: template
+    name: "Cercetare Trimite de 3 ori"
+    icon: mdi:send-variant
+    on_press:
+      - repeat:
+          count: 3
+          then:
+            - script.execute: send_current
+            - script.wait: send_current
+            - delay: 150ms
+  - platform: template
+    name: "Cercetare Function +1 și trimite"
+    icon: mdi:skip-next
+    on_press:
+      - number.increment:
+          id: ir_function
+          cycle: false
+      - script.execute: send_current
+  - platform: restart
+    name: "Restart"
+
+  # -------------------------------------------------------------------------
+  # Butoane candidate (IRDB, sisteme audio Panasonic) — de confirmat
+  # Generate cu: python3 tools/panasonic_code.py
+  # -------------------------------------------------------------------------
+  - platform: template
+    name: "RX309 Power"
+    icon: mdi:remote
+    on_press:
+      - remote_transmitter.transmit_panasonic:
+          address: 0x4004
+          command: 0x0543FDBB  # 160/194/191
+      - text_sensor.template.publish:
+          id: last_code
+          state: "RX309 Power: 160/194/191 (0x0543FDBB)"
+  - platform: template
+    name: "RX309 Volum sus"
+    icon: mdi:remote
+    on_press:
+      - remote_transmitter.transmit_panasonic:
+          address: 0x4004
+          command: 0x05430D4B  # 160/194/176
+      - text_sensor.template.publish:
+          id: last_code
+          state: "RX309 Volum sus: 160/194/176 (0x05430D4B)"
+  - platform: template
+    name: "RX309 Volum jos"
+    icon: mdi:remote
+    on_press:
+      - remote_transmitter.transmit_panasonic:
+          address: 0x4004
+          command: 0x05438DCB  # 160/194/177
+      - text_sensor.template.publish:
+          id: last_code
+          state: "RX309 Volum jos: 160/194/177 (0x05438DCB)"
+  - platform: template
+    name: "RX309 CD"
+    icon: mdi:remote
+    on_press:
+      - remote_transmitter.transmit_panasonic:
+          address: 0x4004
+          command: 0x05436D2B  # 160/194/182
+      - text_sensor.template.publish:
+          id: last_code
+          state: "RX309 CD: 160/194/182 (0x05436D2B)"
+  - platform: template
+    name: "RX309 Deck"
+    icon: mdi:remote
+    on_press:
+      - remote_transmitter.transmit_panasonic:
+          address: 0x4004
+          command: 0x0543B5F3  # 160/194/173
+      - text_sensor.template.publish:
+          id: last_code
+          state: "RX309 Deck: 160/194/173 (0x0543B5F3)"
+  - platform: template
+    name: "RX309 Tuner band"
+    icon: mdi:remote
+    on_press:
+      - remote_transmitter.transmit_panasonic:
+          address: 0x4004
+          command: 0x05431D5B  # 160/194/184
+      - text_sensor.template.publish:
+          id: last_code
+          state: "RX309 Tuner band: 160/194/184 (0x05431D5B)"
+  - platform: template
+    name: "RX309 CD Play"
+    icon: mdi:remote
+    on_press:
+      - remote_transmitter.transmit_panasonic:
+          address: 0x4004
+          command: 0x0543E1A7  # 160/194/135
+      - text_sensor.template.publish:
+          id: last_code
+          state: "RX309 CD Play: 160/194/135 (0x0543E1A7)"
+  - platform: template
+    name: "RX309 CD Stop"
+    icon: mdi:remote
+    on_press:
+      - remote_transmitter.transmit_panasonic:
+          address: 0x4004
+          command: 0x05430147  # 160/194/128
+      - text_sensor.template.publish:
+          id: last_code
+          state: "RX309 CD Stop: 160/194/128 (0x05430147)"
+  - platform: template
+    name: "Receiver Volum sus"
+    icon: mdi:remote
+    on_press:
+      - remote_transmitter.transmit_panasonic:
+          address: 0x4004
+          command: 0x05000401  # 160/0/32
+      - text_sensor.template.publish:
+          id: last_code
+          state: "Receiver Volum sus: 160/0/32 (0x05000401)"
+  - platform: template
+    name: "Receiver Volum jos"
+    icon: mdi:remote
+    on_press:
+      - remote_transmitter.transmit_panasonic:
+          address: 0x4004
+          command: 0x05008481  # 160/0/33
+      - text_sensor.template.publish:
+          id: last_code
+          state: "Receiver Volum jos: 160/0/33 (0x05008481)"
+  - platform: template
+    name: "Receiver Mute"
+    icon: mdi:remote
+    on_press:
+      - remote_transmitter.transmit_panasonic:
+          address: 0x4004
+          command: 0x05004C49  # 160/0/50
+      - text_sensor.template.publish:
+          id: last_code
+          state: "Receiver Mute: 160/0/50 (0x05004C49)"
+  - platform: template
+    name: "Receiver Aux"
+    icon: mdi:remote
+    on_press:
+      - remote_transmitter.transmit_panasonic:
+          address: 0x4004
+          command: 0x0500595C  # 160/0/154
+      - text_sensor.template.publish:
+          id: last_code
+          state: "Receiver Aux: 160/0/154 (0x0500595C)"
+  - platform: template
+    name: "Receiver Tuner"
+    icon: mdi:remote
+    on_press:
+      - remote_transmitter.transmit_panasonic:
+          address: 0x4004
+          command: 0x05202500  # 160/4/164
+      - text_sensor.template.publish:
+          id: last_code
+          state: "Receiver Tuner: 160/4/164 (0x05202500)"
+  - platform: template
+    name: "Receiver Power off"
+    icon: mdi:remote
+    on_press:
+      - remote_transmitter.transmit_panasonic:
+          address: 0x4004
+          command: 0x0538BC81  # 160/28/61
+      - text_sensor.template.publish:
+          id: last_code
+          state: "Receiver Power off: 160/28/61 (0x0538BC81)"
