@@ -42,6 +42,14 @@ Point the IR LED at the remote sensor window on the front panel. If the range
 is too short, drive the LED through a transistor (2N2222 + ~33 Ω resistor,
 powered from 5V).
 
+### ESP32-C3 SuperMini pinout
+
+![ESP32-C3 SuperMini pinout](docs/images/esp32-c3-supermini-pinout.png)
+
+*Pinout image: [Last Minute Engineers](https://lastminuteengineers.com/).*
+The KY-005 uses `GPIO4`, `GND` and `3V3` (right side). The on-board LED
+(`GPIO8`) is used as the status LED.
+
 ## Case
 
 ![Case v4](hardware/case/case_v4.png)
