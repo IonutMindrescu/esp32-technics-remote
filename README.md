@@ -196,6 +196,20 @@ It has three views: a compact, phone-friendly "Remote" laid out like a handset,
 "All controls" with one section per unit (system, SE-CA1060 amplifier,
 ST-CA1060 tuner, number keys, SL-CA1060 CD, RS-CA1060 deck), and "Code research".
 
+The "Stack" view uses a custom card,
+[`homeassistant/technics-stack-card.js`](homeassistant/technics-stack-card.js),
+that draws the four units with a volume knob you can turn, a VFD-style display
+showing the last code sent, and the tuner's IR sensor lighting up on each press.
+To install it, copy the file to `/config/www/` and add it under
+Settings > Dashboards > three dots > Resources as `/local/technics-stack-card.js`
+(type: JavaScript module). The card takes two optional options:
+
+```yaml
+type: custom:technics-stack-card
+prefix: button.technics_remote_                  # button entity id prefix
+last_code: sensor.technics_remote_last_code_sent # sensor shown on the display
+```
+
 ## Development
 
 ```bash

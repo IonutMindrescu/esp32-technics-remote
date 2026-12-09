@@ -1,11 +1,18 @@
-# Home Assistant dashboard for the Technics remote (sections views).
-# Views: "Remote" (compact, phone-friendly), "All controls" (one section per
-# unit) and "Code research".
+# Home Assistant dashboard for the Technics remote.
+# Views: "Stack" (custom card drawn like the SC-CA1060 stack, needs
+# technics-stack-card.js registered as a resource), "Remote" (compact,
+# phone-friendly), "All controls" (one section per unit) and "Code research".
 # Create a dashboard with URL "technics-remote" (Settings > Dashboards > Add
 # dashboard), open it, then Edit dashboard > three dots > Raw configuration
 # editor, and paste this file.
 # Entity ids assume the ESPHome device is named "technics-remote".
 views:
+- title: Stack
+  path: stack
+  icon: mdi:amplifier
+  type: panel
+  cards:
+  - type: custom:technics-stack-card
 - title: Remote
   path: remote
   type: sections
