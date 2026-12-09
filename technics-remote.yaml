@@ -123,8 +123,17 @@ text_sensor:
     icon: mdi:remote
 
 script:
-  - id: send_current
+  # Every IR transmission goes through this script, so every press (candidate
+  # buttons, research buttons, scan) is logged as "Sent ..." and shown in
+  # "Last code sent".
+  - id: send_code
     mode: queued
+    max_runs: 10
+    parameters:
+      label: string
+      device: int
+      subdevice: int
+      function: int
     then:
       # IRDB Panasonic (device, subdevice, function) -> ESPHome command:
       # each byte bit-reversed (IRDB is LSB-first), last byte = XOR checksum.
@@ -135,9 +144,9 @@ script:
             for (int i = 0; i < 8; i++) { r = (r << 1) | (v & 1); v >>= 1; }
             return r;
           };
-          uint8_t d = rev8((uint8_t) id(ir_device).state);
-          uint8_t s = rev8((uint8_t) id(ir_subdevice).state);
-          uint8_t f = rev8((uint8_t) id(ir_function).state);
+          uint8_t d = rev8((uint8_t) device);
+          uint8_t s = rev8((uint8_t) subdevice);
+          uint8_t f = rev8((uint8_t) function);
           id(ir_cmd) = (uint32_t) d << 24 | (uint32_t) s << 16 | (uint32_t) f << 8 | (uint8_t) (d ^ s ^ f);
       - remote_transmitter.transmit_panasonic:
           address: 0x4004
@@ -145,12 +154,24 @@ script:
       - text_sensor.template.publish:
           id: last_code
           state: !lambda |-
-            char buf[48];
-            snprintf(buf, sizeof(buf), "%u/%u/%u (0x%08X)",
-                     (unsigned) id(ir_device).state, (unsigned) id(ir_subdevice).state,
-                     (unsigned) id(ir_function).state, (unsigned) id(ir_cmd));
+            char buf[80];
+            snprintf(buf, sizeof(buf), "%s: %d/%d/%d (0x%08X)", label.c_str(),
+                     device, subdevice, function, (unsigned) id(ir_cmd));
             ESP_LOGI("ir", "Sent %s", buf);
             return std::string(buf);
+
+  # Sends the code selected by the Research Device/Subdevice/Function numbers.
+  - id: send_current
+    mode: queued
+    max_runs: 10
+    then:
+      - script.execute:
+          id: send_code
+          label: "Research"
+          device: !lambda 'return (int) id(ir_device).state;'
+          subdevice: !lambda 'return (int) id(ir_subdevice).state;'
+          function: !lambda 'return (int) id(ir_function).state;'
+      - script.wait: send_code
 
   - id: scan_loop
     mode: restart
@@ -222,145 +243,145 @@ button:
 
   # -------------------------------------------------------------------------
   # Candidate buttons (IRDB, Panasonic audio systems) — to be confirmed
-  # Generated with: python3 tools/panasonic_code.py
+  # Same list as tools/panasonic_code.py (CANDIDATES).
   # -------------------------------------------------------------------------
   - platform: template
     name: "RX309 Power"
     icon: mdi:remote
     on_press:
-      - remote_transmitter.transmit_panasonic:
-          address: 0x4004
-          command: 0x0543FDBB  # 160/194/191
-      - text_sensor.template.publish:
-          id: last_code
-          state: "RX309 Power: 160/194/191 (0x0543FDBB)"
+      - script.execute:
+          id: send_code
+          label: "RX309 Power"
+          device: 160
+          subdevice: 194
+          function: 191
   - platform: template
     name: "RX309 Volume up"
     icon: mdi:remote
     on_press:
-      - remote_transmitter.transmit_panasonic:
-          address: 0x4004
-          command: 0x05430D4B  # 160/194/176
-      - text_sensor.template.publish:
-          id: last_code
-          state: "RX309 Volume up: 160/194/176 (0x05430D4B)"
+      - script.execute:
+          id: send_code
+          label: "RX309 Volume up"
+          device: 160
+          subdevice: 194
+          function: 176
   - platform: template
     name: "RX309 Volume down"
     icon: mdi:remote
     on_press:
-      - remote_transmitter.transmit_panasonic:
-          address: 0x4004
-          command: 0x05438DCB  # 160/194/177
-      - text_sensor.template.publish:
-          id: last_code
-          state: "RX309 Volume down: 160/194/177 (0x05438DCB)"
+      - script.execute:
+          id: send_code
+          label: "RX309 Volume down"
+          device: 160
+          subdevice: 194
+          function: 177
   - platform: template
     name: "RX309 CD"
     icon: mdi:remote
     on_press:
-      - remote_transmitter.transmit_panasonic:
-          address: 0x4004
-          command: 0x05436D2B  # 160/194/182
-      - text_sensor.template.publish:
-          id: last_code
-          state: "RX309 CD: 160/194/182 (0x05436D2B)"
+      - script.execute:
+          id: send_code
+          label: "RX309 CD"
+          device: 160
+          subdevice: 194
+          function: 182
   - platform: template
     name: "RX309 Deck"
     icon: mdi:remote
     on_press:
-      - remote_transmitter.transmit_panasonic:
-          address: 0x4004
-          command: 0x0543B5F3  # 160/194/173
-      - text_sensor.template.publish:
-          id: last_code
-          state: "RX309 Deck: 160/194/173 (0x0543B5F3)"
+      - script.execute:
+          id: send_code
+          label: "RX309 Deck"
+          device: 160
+          subdevice: 194
+          function: 173
   - platform: template
     name: "RX309 Tuner band"
     icon: mdi:remote
     on_press:
-      - remote_transmitter.transmit_panasonic:
-          address: 0x4004
-          command: 0x05431D5B  # 160/194/184
-      - text_sensor.template.publish:
-          id: last_code
-          state: "RX309 Tuner band: 160/194/184 (0x05431D5B)"
+      - script.execute:
+          id: send_code
+          label: "RX309 Tuner band"
+          device: 160
+          subdevice: 194
+          function: 184
   - platform: template
     name: "RX309 CD Play"
     icon: mdi:remote
     on_press:
-      - remote_transmitter.transmit_panasonic:
-          address: 0x4004
-          command: 0x0543E1A7  # 160/194/135
-      - text_sensor.template.publish:
-          id: last_code
-          state: "RX309 CD Play: 160/194/135 (0x0543E1A7)"
+      - script.execute:
+          id: send_code
+          label: "RX309 CD Play"
+          device: 160
+          subdevice: 194
+          function: 135
   - platform: template
     name: "RX309 CD Stop"
     icon: mdi:remote
     on_press:
-      - remote_transmitter.transmit_panasonic:
-          address: 0x4004
-          command: 0x05430147  # 160/194/128
-      - text_sensor.template.publish:
-          id: last_code
-          state: "RX309 CD Stop: 160/194/128 (0x05430147)"
+      - script.execute:
+          id: send_code
+          label: "RX309 CD Stop"
+          device: 160
+          subdevice: 194
+          function: 128
   - platform: template
     name: "Receiver Volume up"
     icon: mdi:remote
     on_press:
-      - remote_transmitter.transmit_panasonic:
-          address: 0x4004
-          command: 0x05000401  # 160/0/32
-      - text_sensor.template.publish:
-          id: last_code
-          state: "Receiver Volume up: 160/0/32 (0x05000401)"
+      - script.execute:
+          id: send_code
+          label: "Receiver Volume up"
+          device: 160
+          subdevice: 0
+          function: 32
   - platform: template
     name: "Receiver Volume down"
     icon: mdi:remote
     on_press:
-      - remote_transmitter.transmit_panasonic:
-          address: 0x4004
-          command: 0x05008481  # 160/0/33
-      - text_sensor.template.publish:
-          id: last_code
-          state: "Receiver Volume down: 160/0/33 (0x05008481)"
+      - script.execute:
+          id: send_code
+          label: "Receiver Volume down"
+          device: 160
+          subdevice: 0
+          function: 33
   - platform: template
     name: "Receiver Mute"
     icon: mdi:remote
     on_press:
-      - remote_transmitter.transmit_panasonic:
-          address: 0x4004
-          command: 0x05004C49  # 160/0/50
-      - text_sensor.template.publish:
-          id: last_code
-          state: "Receiver Mute: 160/0/50 (0x05004C49)"
+      - script.execute:
+          id: send_code
+          label: "Receiver Mute"
+          device: 160
+          subdevice: 0
+          function: 50
   - platform: template
     name: "Receiver Aux"
     icon: mdi:remote
     on_press:
-      - remote_transmitter.transmit_panasonic:
-          address: 0x4004
-          command: 0x0500595C  # 160/0/154
-      - text_sensor.template.publish:
-          id: last_code
-          state: "Receiver Aux: 160/0/154 (0x0500595C)"
+      - script.execute:
+          id: send_code
+          label: "Receiver Aux"
+          device: 160
+          subdevice: 0
+          function: 154
   - platform: template
     name: "Receiver Tuner"
     icon: mdi:remote
     on_press:
-      - remote_transmitter.transmit_panasonic:
-          address: 0x4004
-          command: 0x05202500  # 160/4/164
-      - text_sensor.template.publish:
-          id: last_code
-          state: "Receiver Tuner: 160/4/164 (0x05202500)"
+      - script.execute:
+          id: send_code
+          label: "Receiver Tuner"
+          device: 160
+          subdevice: 4
+          function: 164
   - platform: template
     name: "Receiver Power off"
     icon: mdi:remote
     on_press:
-      - remote_transmitter.transmit_panasonic:
-          address: 0x4004
-          command: 0x0538BC81  # 160/28/61
-      - text_sensor.template.publish:
-          id: last_code
-          state: "Receiver Power off: 160/28/61 (0x0538BC81)"
+      - script.execute:
+          id: send_code
+          label: "Receiver Power off"
+          device: 160
+          subdevice: 28
+          function: 61
