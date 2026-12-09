@@ -256,6 +256,61 @@ button:
     on_press:
       - script.execute: {id: send_code, label: "Sleep", device: 160, subdevice: 28, function: 150}
   - platform: template
+    name: "Key 1"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Key 1", device: 160, subdevice: 28, function: 16}
+  - platform: template
+    name: "Key 2"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Key 2", device: 160, subdevice: 28, function: 17}
+  - platform: template
+    name: "Key 3"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Key 3", device: 160, subdevice: 28, function: 18}
+  - platform: template
+    name: "Key 4"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Key 4", device: 160, subdevice: 28, function: 19}
+  - platform: template
+    name: "Key 5"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Key 5", device: 160, subdevice: 28, function: 20}
+  - platform: template
+    name: "Key 6"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Key 6", device: 160, subdevice: 28, function: 21}
+  - platform: template
+    name: "Key 7"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Key 7", device: 160, subdevice: 28, function: 22}
+  - platform: template
+    name: "Key 8"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Key 8", device: 160, subdevice: 28, function: 23}
+  - platform: template
+    name: "Key 9"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Key 9", device: 160, subdevice: 28, function: 24}
+  - platform: template
+    name: "Key 0"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Key 0", device: 160, subdevice: 28, function: 25}
+  - platform: template
+    name: "Key >10"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Key >10", device: 160, subdevice: 28, function: 132}
+  - platform: template
     name: "Volume up"
     icon: mdi:remote
     on_press:
@@ -295,11 +350,6 @@ button:
     icon: mdi:remote
     on_press:
       - script.execute: {id: send_code, label: "Input Tape", device: 160, subdevice: 0, function: 150}
-  - platform: template
-    name: "Input Aux"
-    icon: mdi:remote
-    on_press:
-      - script.execute: {id: send_code, label: "Input Aux", device: 160, subdevice: 0, function: 154}
   - platform: template
     name: "Input Phono"
     icon: mdi:remote
@@ -351,10 +401,60 @@ button:
     on_press:
       - script.execute: {id: send_code, label: "CD next", device: 160, subdevice: 10, function: 74}
   - platform: template
+    name: "CD search back"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "CD search back", device: 160, subdevice: 10, function: 2}
+  - platform: template
+    name: "CD search forward"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "CD search forward", device: 160, subdevice: 10, function: 3}
+  - platform: template
     name: "CD open/close"
     icon: mdi:remote
     on_press:
       - script.execute: {id: send_code, label: "CD open/close", device: 160, subdevice: 10, function: 1}
+  - platform: template
+    name: "CD repeat"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "CD repeat", device: 160, subdevice: 10, function: 71}
+  - platform: template
+    name: "CD A-B repeat"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "CD A-B repeat", device: 160, subdevice: 10, function: 72}
+  - platform: template
+    name: "CD random"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "CD random", device: 160, subdevice: 10, function: 77}
+  - platform: template
+    name: "CD program"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "CD program", device: 160, subdevice: 10, function: 138}
+  - platform: template
+    name: "CD recall"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "CD recall", device: 160, subdevice: 10, function: 129}
+  - platform: template
+    name: "CD clear"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "CD clear", device: 160, subdevice: 10, function: 128}
+  - platform: template
+    name: "CD cancel"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "CD cancel", device: 160, subdevice: 10, function: 163}
+  - platform: template
+    name: "CD time mode"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "CD time mode", device: 160, subdevice: 10, function: 85}
   - platform: template
     name: "Deck play"
     icon: mdi:remote
@@ -371,6 +471,11 @@ button:
     on_press:
       - script.execute: {id: send_code, label: "Deck stop", device: 160, subdevice: 8, function: 0}
   - platform: template
+    name: "Deck pause"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Deck pause", device: 160, subdevice: 8, function: 6}
+  - platform: template
     name: "Deck rewind"
     icon: mdi:remote
     on_press:
@@ -381,12 +486,17 @@ button:
     on_press:
       - script.execute: {id: send_code, label: "Deck fast forward", device: 160, subdevice: 8, function: 3}
   - platform: template
+    name: "Deck record"
+    icon: mdi:remote
+    on_press:
+      - script.execute: {id: send_code, label: "Deck record", device: 160, subdevice: 8, function: 8}
+  - platform: template
     name: "Deck 1/2"
     icon: mdi:remote
     on_press:
       - script.execute: {id: send_code, label: "Deck 1/2", device: 160, subdevice: 8, function: 149}
   - platform: template
-    name: "EQ flat"
+    name: "Deck open/close"
     icon: mdi:remote
     on_press:
-      - script.execute: {id: send_code, label: "EQ flat", device: 160, subdevice: 16, function: 143}
+      - script.execute: {id: send_code, label: "Deck open/close", device: 160, subdevice: 8, function: 1}

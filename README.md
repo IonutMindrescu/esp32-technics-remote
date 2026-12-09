@@ -107,7 +107,8 @@ The candidate codes come from the LIRC configs of Technics remotes of the same
 era. The closest one is **RAK-CH144WH**, a sibling of the SC-CA1060's
 RAK-CH143WH. All 1990s Technics remotes found share one code family
 (device 160): `160/0` amplifier (volume, mute, inputs), `160/28` system power,
-`160/4` tuner, `160/8` cassette deck, `160/10` CD.
+`160/4` tuner, `160/8` cassette deck, `160/10` CD, and `160/28/16-25` a
+shared 10-key pad (CD track / tuner preset numbers).
 
 1. Aim the IR LED at the "SENSOR" window of the ST-CA1060 tuner, 10–30 cm away.
 2. Confirmed on the SC-CA1060: **Power**, **Volume up / down** (on this
@@ -132,6 +133,17 @@ in a lambda in the `send_current` script of `technics-remote.yaml`).
 |---|---|---|---|---|---|---|
 | Power | 160 | 28 | 61 | `0x0538BC81` | LIRC technics/RAK-CH144WH | ✅ |
 | Sleep | 160 | 28 | 150 | `0x05386954` | LIRC technics/RAK-CH144WH | ❔ |
+| Key 1 | 160 | 28 | 16 | `0x05380835` | LIRC technics/RAK-CH144WH | ❔ |
+| Key 2 | 160 | 28 | 17 | `0x053888B5` | LIRC technics/RAK-CH144WH | ❔ |
+| Key 3 | 160 | 28 | 18 | `0x05384875` | LIRC technics/RAK-CH144WH | ❔ |
+| Key 4 | 160 | 28 | 19 | `0x0538C8F5` | LIRC technics/RAK-CH144WH | ❔ |
+| Key 5 | 160 | 28 | 20 | `0x05382815` | LIRC technics/RAK-CH144WH | ❔ |
+| Key 6 | 160 | 28 | 21 | `0x0538A895` | LIRC technics/RAK-CH144WH | ❔ |
+| Key 7 | 160 | 28 | 22 | `0x05386855` | LIRC technics/RAK-CH144WH | ❔ |
+| Key 8 | 160 | 28 | 23 | `0x0538E8D5` | LIRC technics/RAK-CH144WH | ❔ |
+| Key 9 | 160 | 28 | 24 | `0x05381825` | LIRC technics/RAK-CH144WH | ❔ |
+| Key 0 | 160 | 28 | 25 | `0x053898A5` | LIRC technics/RAK-CH144WH | ❔ |
+| Key >10 | 160 | 28 | 132 | `0x0538211C` | LIRC technics/RAK-CH144WH | ❔ |
 | Volume up | 160 | 0 | 33 | `0x05008481` | LIRC technics/RAK-CH144WH | ✅ |
 | Volume down | 160 | 0 | 32 | `0x05000401` | LIRC technics/RAK-CH144WH | ✅ |
 | Mute | 160 | 0 | 50 | `0x05004C49` | LIRC technics/RAK-CH144WH | ✅ |
@@ -140,8 +152,7 @@ in a lambda in the `send_current` script of `technics-remote.yaml`).
 | Input CD | 160 | 0 | 148 | `0x0500292C` | LIRC technics/RAK-CH144WH | ❔ |
 | Input Tuner | 160 | 0 | 146 | `0x0500494C` | LIRC technics/RAK-SU301W | ❔ |
 | Input Tape | 160 | 0 | 150 | `0x0500696C` | LIRC technics/RAK-CH215WH | ❔ |
-| Input Aux | 160 | 0 | 154 | `0x0500595C` | LIRC technics/RAK_SU129WH | ❔ |
-| Input Phono | 160 | 0 | 144 | `0x0500090C` | LIRC technics/RAK_SU129WH | ❔ |
+| Input Phono | 160 | 0 | 144 | `0x0500090C` | LIRC technics/RAK-CH745WH | ❔ |
 | Tuner band | 160 | 4 | 164 | `0x05202500` | LIRC technics/RAK-CH144WH | ✅ |
 | Tuner auto/mono | 160 | 4 | 51 | `0x0520CCE9` | LIRC technics/RAK-CH144WH | ❔ |
 | Tuner preset up | 160 | 4 | 52 | `0x05202C09` | LIRC technics/RAK-SU301W | ❔ |
@@ -151,14 +162,26 @@ in a lambda in the `send_current` script of `technics-remote.yaml`).
 | CD stop | 160 | 10 | 0 | `0x05500055` | LIRC technics/RAK-CH144WH | ❔ |
 | CD previous | 160 | 10 | 73 | `0x055092C7` | LIRC technics/RAK-CH144WH | ❔ |
 | CD next | 160 | 10 | 74 | `0x05505207` | LIRC technics/RAK-CH144WH | ❔ |
-| CD open/close | 160 | 10 | 1 | `0x055080D5` | LIRC technics/RAK-SC510W | ❔ |
+| CD search back | 160 | 10 | 2 | `0x05504015` | LIRC technics/EUR642100 | ❔ |
+| CD search forward | 160 | 10 | 3 | `0x0550C095` | LIRC technics/EUR642100 | ❔ |
+| CD open/close | 160 | 10 | 1 | `0x055080D5` | LIRC technics/RAK-CH745WH | ❔ |
+| CD repeat | 160 | 10 | 71 | `0x0550E2B7` | LIRC technics/RAK-CH745WH | ❔ |
+| CD A-B repeat | 160 | 10 | 72 | `0x05501247` | LIRC technics/EUR642100 | ❔ |
+| CD random | 160 | 10 | 77 | `0x0550B2E7` | LIRC technics/EUR642100 | ❔ |
+| CD program | 160 | 10 | 138 | `0x05505104` | LIRC technics/RAK-CH144WH | ❔ |
+| CD recall | 160 | 10 | 129 | `0x055081D4` | LIRC technics/EUR642100 | ❔ |
+| CD clear | 160 | 10 | 128 | `0x05500154` | LIRC technics/EUR642100 | ❔ |
+| CD cancel | 160 | 10 | 163 | `0x0550C590` | LIRC technics/RAK-CH144WH | ❔ |
+| CD time mode | 160 | 10 | 85 | `0x0550AAFF` | LIRC technics/EUR642100 | ❔ |
 | Deck play | 160 | 8 | 10 | `0x05105045` | LIRC technics/RAK-CH144WH | ❔ |
 | Deck play reverse | 160 | 8 | 11 | `0x0510D0C5` | LIRC technics/RAK-CH144WH | ❔ |
 | Deck stop | 160 | 8 | 0 | `0x05100015` | LIRC technics/RAK-CH144WH | ❔ |
+| Deck pause | 160 | 8 | 6 | `0x05106075` | LIRC technics/RAK_SU129WH | ❔ |
 | Deck rewind | 160 | 8 | 2 | `0x05104055` | LIRC technics/RAK-CH144WH | ❔ |
 | Deck fast forward | 160 | 8 | 3 | `0x0510C0D5` | LIRC technics/RAK-CH144WH | ❔ |
+| Deck record | 160 | 8 | 8 | `0x05101005` | LIRC technics/RAK-CH144WH | ❔ |
 | Deck 1/2 | 160 | 8 | 149 | `0x0510A9BC` | LIRC technics/RAK-CH144WH | ❔ |
-| EQ flat | 160 | 16 | 143 | `0x0508F1FC` | LIRC technics/RAK-CH144WH | ❔ |
+| Deck open/close | 160 | 8 | 1 | `0x05108095` | LIRC technics/RAK-CH745WH | ❔ |
 
 ## Home Assistant
 
