@@ -18,8 +18,6 @@ PANASONIC_ADDRESS = 0x4004
 _LIRC = "LIRC technics/RAK-CH144WH"
 CANDIDATES = [
     ("Power", 160, 28, 61, _LIRC),
-    ("Power alt SC", 160, 4, 61, "LIRC technics/RAK-SC304W"),
-    ("Power alt SU", 160, 0, 61, "LIRC technics/RAK_SU129WH"),
     ("Sleep", 160, 28, 150, _LIRC),
     ("Volume up", 160, 0, 32, _LIRC),
     ("Volume down", 160, 0, 33, _LIRC),
@@ -48,11 +46,10 @@ CANDIDATES = [
     ("Deck fast forward", 160, 8, 3, _LIRC),
     ("Deck 1/2", 160, 8, 149, _LIRC),
     ("EQ flat", 160, 16, 143, _LIRC),
-    # Panasonic mini systems (device 160, subdevice 194), kept as a fallback
-    ("Alt 160-194 Power", 160, 194, 191, "IRDB Panasonic/Unknown_RAK-RX309W"),
-    ("Alt 160-194 Volume up", 160, 194, 176, "IRDB Panasonic/Unknown_RAK-RX309W"),
-    ("Alt 160-194 Volume down", 160, 194, 177, "IRDB Panasonic/Unknown_RAK-RX309W"),
 ]
+
+# Confirmed on the real SC-CA1060 (2026-12-09).
+CONFIRMED = {"Power", "Volume up", "Volume down", "Mute", "Tuner band"}
 
 
 def _rev8(value: int) -> int:
@@ -74,7 +71,8 @@ def markdown_table() -> str:
     ]
     for label, d, s, f, src in CANDIDATES:
         lines.append(
-            f"| {label} | {d} | {s} | {f} | `0x{panasonic_command(d, s, f):08X}` | {src} | ❔ |"
+            f"| {label} | {d} | {s} | {f} | `0x{panasonic_command(d, s, f):08X}` | {src} "
+            f"| {'✅' if label in CONFIRMED else '❔'} |"
         )
     return "\n".join(lines)
 

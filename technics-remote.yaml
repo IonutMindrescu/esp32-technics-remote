@@ -251,16 +251,6 @@ button:
     on_press:
       - script.execute: {id: send_code, label: "Power", device: 160, subdevice: 28, function: 61}
   - platform: template
-    name: "Power alt SC"
-    icon: mdi:remote
-    on_press:
-      - script.execute: {id: send_code, label: "Power alt SC", device: 160, subdevice: 4, function: 61}
-  - platform: template
-    name: "Power alt SU"
-    icon: mdi:remote
-    on_press:
-      - script.execute: {id: send_code, label: "Power alt SU", device: 160, subdevice: 0, function: 61}
-  - platform: template
     name: "Sleep"
     icon: mdi:remote
     on_press:
@@ -400,18 +390,3 @@ button:
     icon: mdi:remote
     on_press:
       - script.execute: {id: send_code, label: "EQ flat", device: 160, subdevice: 16, function: 143}
-  - platform: template
-    name: "Alt 160-194 Power"
-    icon: mdi:remote
-    on_press:
-      - script.execute: {id: send_code, label: "Alt 160-194 Power", device: 160, subdevice: 194, function: 191}
-  - platform: template
-    name: "Alt 160-194 Volume up"
-    icon: mdi:remote
-    on_press:
-      - script.execute: {id: send_code, label: "Alt 160-194 Volume up", device: 160, subdevice: 194, function: 176}
-  - platform: template
-    name: "Alt 160-194 Volume down"
-    icon: mdi:remote
-    on_press:
-      - script.execute: {id: send_code, label: "Alt 160-194 Volume down", device: 160, subdevice: 194, function: 177}

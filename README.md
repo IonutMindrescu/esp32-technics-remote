@@ -110,9 +110,9 @@ RAK-CH143WH. All 1990s Technics remotes found share one code family
 `160/4` tuner, `160/8` cassette deck, `160/10` CD.
 
 1. Aim the IR LED at the "SENSOR" window of the ST-CA1060 tuner, 10–30 cm away.
-2. Try **Power**, then **Volume up / down** and **Mute**. If Power does nothing,
-   try **Power alt SC** and **Power alt SU**; the **Alt 160-194** buttons are
-   the Panasonic mini-system family, kept as a last fallback.
+2. Confirmed on the SC-CA1060: **Power**, **Volume up / down**, **Mute**
+   (fades the volume down / back up) and **Tuner band** (AM/FM). Try the
+   other buttons and mark what works.
 3. If nothing reacts, scan: **Research Device** = 160, **Research
    Subdevice** = 0 (then 28, 4, 10, 8), **Research Function** = 0,
    **Research Scan interval** = 2 s, and turn on **Research Scan**. When the
@@ -129,13 +129,11 @@ in a lambda in the `send_current` script of `technics-remote.yaml`).
 
 | Button | Device | Subdevice | Function | ESPHome command | Source | Confirmed |
 |---|---|---|---|---|---|---|
-| Power | 160 | 28 | 61 | `0x0538BC81` | LIRC technics/RAK-CH144WH | ❔ |
-| Power alt SC | 160 | 4 | 61 | `0x0520BC99` | LIRC technics/RAK-SC304W | ❔ |
-| Power alt SU | 160 | 0 | 61 | `0x0500BCB9` | LIRC technics/RAK_SU129WH | ❔ |
+| Power | 160 | 28 | 61 | `0x0538BC81` | LIRC technics/RAK-CH144WH | ✅ |
 | Sleep | 160 | 28 | 150 | `0x05386954` | LIRC technics/RAK-CH144WH | ❔ |
-| Volume up | 160 | 0 | 32 | `0x05000401` | LIRC technics/RAK-CH144WH | ❔ |
-| Volume down | 160 | 0 | 33 | `0x05008481` | LIRC technics/RAK-CH144WH | ❔ |
-| Mute | 160 | 0 | 50 | `0x05004C49` | LIRC technics/RAK-CH144WH | ❔ |
+| Volume up | 160 | 0 | 32 | `0x05000401` | LIRC technics/RAK-CH144WH | ✅ |
+| Volume down | 160 | 0 | 33 | `0x05008481` | LIRC technics/RAK-CH144WH | ✅ |
+| Mute | 160 | 0 | 50 | `0x05004C49` | LIRC technics/RAK-CH144WH | ✅ |
 | Balance left | 160 | 0 | 38 | `0x05006461` | LIRC technics/RAK-CH144WH | ❔ |
 | Balance right | 160 | 0 | 39 | `0x0500E4E1` | LIRC technics/RAK-CH144WH | ❔ |
 | Input CD | 160 | 0 | 148 | `0x0500292C` | LIRC technics/RAK-CH144WH | ❔ |
@@ -143,7 +141,7 @@ in a lambda in the `send_current` script of `technics-remote.yaml`).
 | Input Tape | 160 | 0 | 150 | `0x0500696C` | LIRC technics/RAK-CH215WH | ❔ |
 | Input Aux | 160 | 0 | 154 | `0x0500595C` | LIRC technics/RAK_SU129WH | ❔ |
 | Input Phono | 160 | 0 | 144 | `0x0500090C` | LIRC technics/RAK_SU129WH | ❔ |
-| Tuner band | 160 | 4 | 164 | `0x05202500` | LIRC technics/RAK-CH144WH | ❔ |
+| Tuner band | 160 | 4 | 164 | `0x05202500` | LIRC technics/RAK-CH144WH | ✅ |
 | Tuner auto/mono | 160 | 4 | 51 | `0x0520CCE9` | LIRC technics/RAK-CH144WH | ❔ |
 | Tuner preset up | 160 | 4 | 52 | `0x05202C09` | LIRC technics/RAK-SU301W | ❔ |
 | Tuner preset down | 160 | 4 | 53 | `0x0520AC89` | LIRC technics/RAK-SU301W | ❔ |
@@ -160,9 +158,6 @@ in a lambda in the `send_current` script of `technics-remote.yaml`).
 | Deck fast forward | 160 | 8 | 3 | `0x0510C0D5` | LIRC technics/RAK-CH144WH | ❔ |
 | Deck 1/2 | 160 | 8 | 149 | `0x0510A9BC` | LIRC technics/RAK-CH144WH | ❔ |
 | EQ flat | 160 | 16 | 143 | `0x0508F1FC` | LIRC technics/RAK-CH144WH | ❔ |
-| Alt 160-194 Power | 160 | 194 | 191 | `0x0543FDBB` | IRDB Panasonic/Unknown_RAK-RX309W | ❔ |
-| Alt 160-194 Volume up | 160 | 194 | 176 | `0x05430D4B` | IRDB Panasonic/Unknown_RAK-RX309W | ❔ |
-| Alt 160-194 Volume down | 160 | 194 | 177 | `0x05438DCB` | IRDB Panasonic/Unknown_RAK-RX309W | ❔ |
 
 ## Home Assistant
 
