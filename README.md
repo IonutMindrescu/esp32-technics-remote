@@ -43,7 +43,10 @@ KY-005                    ESP32-C3 SuperMini
   middle  (+)          (not connected)
 ```
 
-Point the IR LED at the remote sensor window on the front panel. If the range
+Point the IR LED at the remote sensor of the system. On the SC-CA1060 it is on
+the **ST-CA1060 tuner** (lower part of the front panel, marked "SENSOR"); the
+SE-CA1060 amplifier has no IR receiver. The original remote was the
+RAK-CH143WH. If the range
 is too short, drive the LED through a transistor (2N2222 + ~33 Ω resistor,
 powered from 5V).
 
