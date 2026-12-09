@@ -27,15 +27,20 @@ codes are not published anywhere. That is why the firmware has two parts:
 
 | KY-005 pin | ESP32-C3 SuperMini | Notes |
 |---|---|---|
-| `S` (signal) | `GPIO4` | drives the IR LED |
-| `-` (ground) | `GND` | required: the LED returns to ground through this pin |
-| middle (`+`) | `3V3` | not connected on many KY-005 boards; harmless to wire |
+| `S` (signal) | `GPIO4` | IR LED anode (long leg) |
+| `-` (ground) | `GND` | IR LED cathode (short leg, flat side) |
+| middle (`+`) | not needed | only goes to the empty `R1` pads (between `+` and `-`), not to the LED |
+
+On the common KY-005 the LED sits directly between `S` and `-` with **no
+series resistor** (`R1` is unpopulated and is not in the LED path). Add a
+~100 Ω resistor between `GPIO4` and `S` to keep the GPIO current within
+limits, or use the transistor driver described below for more range.
 
 ```
 KY-005                    ESP32-C3 SuperMini
   S       (signal)  ────  GPIO4
   -       (ground)  ────  GND
-  middle  (+)       ────  3V3
+  middle  (+)          (not connected)
 ```
 
 Point the IR LED at the remote sensor window on the front panel. If the range
